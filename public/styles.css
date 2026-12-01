@@ -1699,6 +1699,14 @@ button.outline.adm-del:hover { border-color: var(--acct-danger); color: var(--ac
 .cxc-panel { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); display: grid; gap: 8px; min-width: 0; }
 .cxc-panel > *, .cxc-panel .cx-auto-card > p { margin: 0; }
 .cxc-panel .cx-auto-card .cx-live-cal { margin-top: 6px; }
+/* ---------- cxext: 查國泰官網 (外掛) ---------- */
+.cxe > p { margin: 0; }
+.cxe-form { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 8px 0 4px; }
+.cxe-form label { display: inline-flex; gap: 6px; align-items: center; white-space: nowrap; }
+.cxe-form select, .cxe-form input { width: auto; margin: 0; }
+.cxe-st { font-size: .9rem; color: var(--muted); }
+.cxe-st:empty { display: none; }
+.cxe .cxe-src { margin-top: 6px; }
 .cxc-panel .cx-more { padding: 0; border: 0; background: none; box-shadow: none; }
 .cxc-panel .cxm { margin: 0; }
 .cxc-panel .pos-box { margin: 0; }

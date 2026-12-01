@@ -17,7 +17,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
   const host = () => document.getElementById('cx-live');
   const hasPass = () => Boolean(store.get('cashPass', '')) || !cashCfg.locked;
   const nameOf = (c) => (typeof airportCity === 'function' ? airportCity(c) : '') || '';
-  const SRC = { unelevated: '來自國泰查票外掛（你自己的瀏覽器）', bookmarklet: '來自你的書籤', ai: '來自你的 AI 助理' };
+  const SRC = { unelevated: '來自國泰查票外掛（你自己的瀏覽器）', bookmarklet: '來自你的書籤', ai: '來自你的 AI 助理', extension: '來自機票搜索雷達外掛（你自己的瀏覽器）' };
 
   // 外掛模式 (cxcal.js) records seats but no miles: the Asia Miles price of a Cathay itinerary ("TPE-HKG-NRT") on the
   // chart by summed sector distance, or 0 while the chart or the airport list (loaded on demand: cxEstReady) is missing.
@@ -225,7 +225,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     b.addEventListener('click', async () => {
       const done = busy(b, '儲存中…');
       try {
-        const r = await cashApi('/api/cxcal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ v: 1, from: d.from, to: d.to, fc: d.fc, tc: d.tc, at: d.at || Date.now(), days: d.days, source: 'bookmarklet' }) });
+        const r = await cashApi('/api/cxcal', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(fitRoute({ v: 1, from: d.from, to: d.to, fc: d.fc, tc: d.tc, at: d.at || Date.now(), days: d.days, source: d.source === 'extension' ? 'extension' : 'bookmarklet', ...(d.range ? { range: d.range } : {}) })) });
         saved();
         toast(`已儲存 ${r.fc}→${r.tc}（${r.days} 天）`);
       } catch (err) { toast(err.message); }

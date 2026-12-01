@@ -3650,7 +3650,7 @@ function withTools(host, draw) {
 // aihelper.js (交給 AI 助理) comes before cxmuse.js, which copies with its aiCopy; nlsearch.js before cxshot.js, whose
 // 貼上截圖 shows when nl.on (the server has the 一句話搜尋 model).
 // flightdata.js (官方航班資料: the calendar's 沒有直飛 marks, the timetable fold, 航班明細's layovers) before weekday.js reads it.
-const SEARCH_SCRIPTS = ['etrips', 'flightplus', 'pairing', 'seathistory', 'flightdata', 'weekday', 'cxfill', 'hubsplit', 'cxcal', 'cxlive', 'cxauto', 'aihelper', 'nlsearch', 'cxmuse', 'cxshot', 'cxcard'];
+const SEARCH_SCRIPTS = ['etrips', 'flightplus', 'pairing', 'seathistory', 'flightdata', 'weekday', 'cxfill', 'hubsplit', 'cxcal', 'cxlive', 'cxauto', 'aihelper', 'nlsearch', 'cxmuse', 'cxshot', 'cxext', 'cxcard'];
 const loadSearchScripts = () => loadScripts([...TOOL_SCRIPTS, ...SEARCH_SCRIPTS]);
 const searchScriptsIn = () => SEARCH_SCRIPTS.every((n) => lazyIn.has(n));
 // The results came before cxcard.js (the last search script): its 國泰 card gets a placeholder of its folded size

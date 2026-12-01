@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "機票搜索雷達：國泰查詢",
+  "short_name": "國泰查詢",
+  "version": "1.0.0",
+  "description": "在機票搜索雷達按「查國泰」，就在你自己的瀏覽器裡、用國泰官網查一段日期的亞洲萬里通獎勵位。不碰密碼，不經過任何伺服器。",
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "host_permissions": ["https://book.cathaypacific.com/*", "https://api.cathaypacific.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://award-search-zeta.vercel.app/*", "http://localhost/*", "http://127.0.0.1/*"],
+      "js": ["site-bridge.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": ["https://book.cathaypacific.com/*"],
+      "js": ["cx-bridge.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://book.cathaypacific.com/*"],
+      "js": ["cx-core.js", "cx-main.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ]
+}

@@ -44,12 +44,13 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
   const cc = { open: '', more: false }; // the open panel: '', 'cal', 'fill', 'hkg' or 'ai'; more: the folded part shown
   // Owner: the passcode on this device or an account unlocked with it (as 今日好康's 立即更新 and 帳號管理).
   const ownerHere = () => Boolean(store.get(PASS_KEY, '') || (typeof acct === 'object' && acct.status?.unlocked) || !cashCfg.locked);
-  const parts = () => ({ auto: window.cxAutoPart, fill: window.cxFillPart, hkg: window.cxHkgPart, muse: window.cxMusePart, live: window.cxLivePart });
+  const parts = () => ({ auto: window.cxAutoPart, fill: window.cxFillPart, hkg: window.cxHkgPart, muse: window.cxMusePart, live: window.cxLivePart, ext: window.cxExtPart });
 
   function actions(c) {
     const p = parts();
     const out = [];
     if (p.auto?.keys().length) out.push(['cal', '看日曆']);
+    if (p.ext?.available()) out.push(['ext', '🔎 查國泰官網']);
     const fill = p.fill?.info(c);
     if (fill) out.push(['fill', `補查 ${fill.days} 天`]);
     if (p.hkg?.offered()) out.push(['hkg', '經香港轉機']);
@@ -59,6 +60,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
   function panelHtml(k, c) {
     const p = parts();
     if (k === 'cal') return p.auto?.html() || '';
+    if (k === 'ext') return p.ext?.html() || '';
     if (k === 'fill') return p.fill?.html(c) || '';
     if (k === 'hkg') return p.hkg?.offered() ? `<div id="cxc-hkg">${p.hkg.html()}</div>` : '';
     if (k === 'ai') return ownerHere() ? p.muse?.html() || '' : '';
@@ -106,6 +108,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     const p = parts();
     if (!panel) return;
     if (cc.open === 'cal') p.auto?.after(panel);
+    else if (cc.open === 'ext') p.ext?.after(panel);
     else if (cc.open === 'ai') p.muse?.after(panel);
   }
   function after(card) {

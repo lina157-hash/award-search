@@ -983,7 +983,11 @@
           <button type="button" class="outline" id="cx-copy">複製書籤程式碼</button> <span class="hint">拖不動時：新增一個書籤，網址貼上這段程式碼。</span></div>
         <div><b>安全</b><p class="hint">密碼不會離開你的瀏覽器、不會自動點選或查詢：它只讀你自己畫面上已經顯示的內容，資料存在你的瀏覽器裡；按「匯出」才會帶到本站，而且放在網址 # 後面，不會傳到伺服器。</p>
           ${last ? '<button type="button" class="outline" id="cx-last">打開上次匯入的日曆</button>' : ''}</div>
-      </div>`;
+      </div>
+      <div class="gf-how" id="cx-ext-how"><div><b>更省事：國泰查詢外掛（電腦版 Chrome／Edge）</b>
+        <p class="hint">裝了之後，在航線查詢結果的「國泰／亞洲萬里通」卡片按「🔎 查國泰官網」，外掛會在背景打開國泰官網、一天一天查（最多 30 天），結果直接回到本站，不用自己到國泰頁面按書籤。</p>
+        <ol><li><a href="/cx-extension.zip" download>下載外掛（zip）</a>，解壓縮成一個資料夾。</li><li>Chrome 打開 chrome://extensions（Edge 是 edge://extensions），打開「開發人員模式」。</li><li>按「載入未封裝項目」，選剛剛解壓縮的資料夾。</li><li>回到本站重新整理，查一條有國泰航班的航線，卡片裡就會出現「🔎 查國泰官網」。</li></ol></div>
+        <div><b>安全與風險</b><p class="hint">外掛只在國泰訂票網站和本站作用：查詢從你自己的瀏覽器發出，不經過本站伺服器，也不碰你的密碼。國泰要你登入或驗證時，會切到國泰分頁讓你自己完成。查得太多可能被國泰擋，所以每天間隔 1–2 秒、每次最多 30 天；連續 3 天沒回應就自動停下。</p></div></div>`;
     $('#cx-link').addEventListener('click', (ev) => { ev.preventDefault(); toast('請把它拖到書籤列，在國泰官網的選擇航班頁面再點'); });
     $('#cx-copy').addEventListener('click', async () => {
       try { await navigator.clipboard.writeText(code); toast('已複製書籤程式碼'); } catch { prompt('複製這段程式碼：', code); }
