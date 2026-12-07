@@ -3748,6 +3748,7 @@ tabInit.cash = () => {
   // Search and cash forms start blank (owner's choice); only region explore gets a default window.
   datePickers.explore.set(isoDate(30), isoDate(44));
   initFeatures();
+  if (typeof tabRecentMount === 'function') tabRecentMount('explore'); // 最近搜尋 under the form (tabrecent.js)
   configDone(config); // 一句話搜尋 (nlsearch.js) sets itself up from it when it arrives
   if (config.flightdata?.upcoming) loadScripts(['flightdata']); // 今日好康's 即將開航 row
   if (typeof notifyInit === 'function') notifyInit(config); // 通知狀態、已開票追蹤 (notify.js)

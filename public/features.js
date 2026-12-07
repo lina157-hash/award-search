@@ -1384,6 +1384,19 @@ document.addEventListener('click', (e) => {
 
 // ---------- daily deals (shown on the search page before searching) ----------
 const dealsState = { cabin: 'J', body: null, busy: false, timer: 0 };
+// A card's region, for its coloured left strip (styles.css --region-*): the deals' group id (lib/deals.js GROUPS), or its
+// name when an older copy has none. Any other group gets the neutral strip.
+const DEAL_REGIONS = { na: '北美', eu: '歐洲', jk: '日韓', sea: '東南亞', oc: '澳紐' };
+function dealRegion(id, name = '') {
+  if (Object.hasOwn(DEAL_REGIONS, id)) return id;
+  return Object.keys(DEAL_REGIONS).find((k) => DEAL_REGIONS[k] === name) || 'other';
+}
+// The operating airline's round mark for a card's top-right corner: the first code of `airlines` ("BR, UA" → BR).
+// logos.js loads after this file but before any card is drawn; without it (failed to load) the card has no mark.
+function dealLogo(airlines) {
+  const code = String(airlines || '').split(/[,\s]+/).find((x) => /^[A-Z0-9]{2}$/i.test(x));
+  return code && typeof airlineLogo === 'function' ? airlineLogo(code, 'dm-logo') : '';
+}
 // 立即更新 can run once an hour; after this device's own update the button waits, saying until when.
 const DEALS_WAIT_KEY = 'dealsManualAt';
 const hhmmLocal = (t) => new Date(t).toLocaleTimeString('zh-TW', { hour: '2-digit', minute: '2-digit', hour12: false });
@@ -1429,7 +1442,7 @@ function renderDeals() {
   host.innerHTML = `<div class="deals-head"><h2 class="section-title">今日好康 <small>台北出發最便宜的獎勵位・${body.generatedAt ? `${ago(body.generatedAt)}整理` : ''}${body.mock ? '（示範資料）' : ''}</small></h2>
     ${cabins.length > 1 ? `<fieldset class="seg" aria-label="艙等">${[['J', '商務'], ['F', '頭等']].map(([k, l]) => `<label><input type="radio" name="deal-cabin" value="${k}" ${dealsState.cabin === k ? 'checked' : ''}><span>${l}</span></label>`).join('')}</fieldset>` : `<span class="hint">${dealsState.cabin === 'F' ? '頭等艙' : '商務艙'}</span>`}${typeof leaveToolsHtml === 'function' ? leaveToolsHtml('deals') : ''}</div>
     ${groups.map((g) => `<div class="deal-group"><h3 class="sub">${esc(g.name)}</h3><div class="deal-row">${g.items.filter(lvOk).slice(0, 4).map((d) => `
-      <button type="button" class="deal-mini" data-deal="${esc(d.origin)}|${esc(d.destination)}|${esc(d.date)}">
+      <button type="button" class="deal-mini" data-region="${dealRegion(g.id, g.name)}" data-deal="${esc(d.origin)}|${esc(d.destination)}|${esc(d.date)}">${dealLogo(d.airlines)}
         <span class="dm-route">${esc(d.origin)} → ${esc(d.destination)} <small>${esc(airportCity(d.destination))}</small></span>
         <span class="dm-miles">${fmt(d.miles)} <small>哩</small>${d.direct ? '<small class="dm-direct">直飛</small>' : ''}</span>
         <span class="dm-meta">${dayLabel(d.date)} · ${esc(srcName(d.source))}</span>${typeof leaveChip === 'function' ? leaveChip(d.date) : ''}${d.seat ? `<span class="dm-seat" title="${esc(d.seat.note)}">${esc(d.seat.label)}</span>` : ''}${data.promos ? miniSaleTag(d) : ''}

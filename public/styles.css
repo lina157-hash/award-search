@@ -798,6 +798,37 @@ details.release li { margin: 3px 0; }
 .dm-miles { font-size: 1.25rem; font-weight: 700; color: var(--accent); line-height: 1.2; }
 .dm-miles small { font-size: .78rem; color: var(--muted); font-weight: 400; }
 .dm-meta { font-size: .78rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* ---------- r11 好康卡片與最近搜尋 ---------- */
+/* 今日好康 cards: a strip on the left in the region's colour, the operating airline's round mark top right (features.js
+   dealRegion / dealLogo), and a small lift on hover. Region colours light, then dark (lighter, for the night palette). */
+:root {
+  --region-na: #2b6cd9; --region-eu: #8a4fd3; --region-jk: #d94a8c; --region-sea: #23985e; --region-oc: #e07a1f; --region-other: #a3958a;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --region-na: #6ea4ff; --region-eu: #b593f2; --region-jk: #f07fb2; --region-sea: #52c98d; --region-oc: #f5a45c; --region-other: #6f7d8b; }
+}
+:root[data-theme="dark"] { --region-na: #6ea4ff; --region-eu: #b593f2; --region-jk: #f07fb2; --region-sea: #52c98d; --region-oc: #f5a45c; --region-other: #6f7d8b; }
+.deal-mini[data-region] { position: relative; }
+.deal-row .deal-mini[data-region] { border-left: 4px solid var(--region-other); padding-left: 11px; }
+.deal-row .deal-mini[data-region="na"] { border-left-color: var(--region-na); }
+.deal-row .deal-mini[data-region="eu"] { border-left-color: var(--region-eu); }
+.deal-row .deal-mini[data-region="jk"] { border-left-color: var(--region-jk); }
+.deal-row .deal-mini[data-region="sea"] { border-left-color: var(--region-sea); }
+.deal-row .deal-mini[data-region="oc"] { border-left-color: var(--region-oc); }
+.deal-mini .dm-logo { position: absolute; top: 9px; right: 10px; width: 28px; height: 28px; border-radius: 50%; }
+.deal-mini .dm-logo.alogo-code { font-size: .62rem; }
+/* The route never runs under the mark: it wraps before it. */
+.dm-logo + .dm-route { padding-right: 34px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .deal-mini { transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease; }
+  .deal-mini:hover { transform: translateY(-2px); box-shadow: 0 2px 4px rgb(0 0 0 / .06), 0 10px 24px rgb(0 0 0 / .12); }
+}
+/* 區域探索 and 查飯店: 「最近搜尋」 (or examples) under the form before a search (tabrecent.js); looks like 航線查詢's 最近查過. */
+.tab-recent { margin-top: 14px; }
+.tab-recent[hidden] { display: none; }
+/* On a phone a long pill wraps, but never inside its dates. */
+.tab-recent .tr-pill { max-width: 100%; text-align: left; }
+.tr-when { white-space: nowrap; }
 .empty-hint { text-align: center; color: var(--muted); margin: 28px 0 40px; font-size: .9rem; }
 
 /* ---------- explore map ---------- */

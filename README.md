@@ -62,3 +62,5 @@ npm test
 10. （選用）一句話搜尋：ChatGPT 或 Claude 擇一。用 ChatGPT：到 platform.openai.com 儲值並建立 API 金鑰，在 Vercel 新增 `OPENAI_API_KEY`（模型 GPT-6 Luna）；用 Claude：到 platform.claude.com 建立 API 金鑰，在 Vercel 新增 `ANTHROPIC_API_KEY`（模型 Claude Haiku 5.5）。兩個都設時用 ChatGPT，想改用 Claude 就加 `NL_PROVIDER=claude`。建議在各自的後台設每月花費上限，設好後重新部署。航線查詢上方會多一個輸入框，只有輸入過通關密碼（或已解鎖帳號）的裝置看得到；模型把一句中文變成表單條件，兩家價格相同，每次約 US$0.0004，不花 seats.aero 額度（按「搜尋機位」才會查）。每天最多 100 次（`NL_DAILY_LIMIT` 可改），同一句話一天內重打不重複計費。沒設定金鑰時輸入框不會出現。同一把金鑰也用在「請 AI 助理查官網」卡片（國泰、華航、長榮、星宇）的「📷 貼上截圖」：你自己截官網的哩程日曆，模型把圖讀成日曆，每張約 US$0.001（估算），圖不會保存；每天最多 30 張（`NL_IMAGE_DAILY_LIMIT` 可改），讀失敗不算次數。
 
 前端放在 `public/`，`/api/*` 由 `api/index.js` 這支 serverless function 處理，金鑰不會出現在瀏覽器端。
+
+部署時 Vercel 會先執行 `vercel.json` 的 `buildCommand`（`node scripts/slim-assets.js --write`），把 `public/` 裡的 JS、CSS 去掉註解與縮排（gzip 後首次載入約小兩成；`public/leaflet` 等第三方檔案不動）。每個檔案都會先檢查：JS 要能編譯、去掉前後的語法單元與換行位置完全相同，CSS 的語法單元與規則數相同；有任何問題就讓這次部署失敗，線上版本維持不變。repo 裡的檔案與本機 `npm start` 都不受影響；想看會省多少，執行 `node scripts/slim-assets.js`（只顯示、不改檔）。

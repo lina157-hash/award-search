@@ -384,6 +384,7 @@
   <!-- r11-results.js: the route title bar, the comparison table's header that stays in view, 依日期 on phones and
        回到頂端; it wraps app.js's runSearch, renderSearch and renderMatrix, so it comes after app.js. -->
   <script src="/r11-results.js?v=1.40.8"></script>
+  <script src="/tabrecent.js?v=1.40.8"></script>
   <!-- Loaded when first needed (app.js loadScripts): rtw.js, award-tools.js and ewallet.js with the results, 航班明細,
        點數換算器 and 規則庫; etrips.js, flightplus.js, pairing.js and aihelper.js with the search scripts (aihelper.js
        also with the first 航班明細); hotels.js and hotelwatch.js on 查飯店; cashverdict.js on 查現金票; flightstatus.js
@@ -392,7 +393,8 @@
        points6.js stays here: account.js reads its sync keys when it loads. trips.js, leave.js and sweet.js stay here
        too: 我的行程, the results and 今日好康 draw with them, and sweet.js wraps app.js's tabInit.map before the map tab
        first opens. notify.js stays for the 機位提醒 form and lists that visitors see before the passcode, and
-       dealsub.js for 今日好康's 每天寄給我 on the first tab and the #unsub= links from its mail. -->
+       dealsub.js for 今日好康's 每天寄給我 on the first tab and the #unsub= links from its mail; tabrecent.js (small) for
+       the 最近搜尋 row under 區域探索's form, which is in the page from the start. -->
   <script src="/trips.js?v=1.40.8"></script>
   <script src="/leave.js?v=1.40.8"></script>
   <script src="/sweet.js?v=1.40.8"></script>
