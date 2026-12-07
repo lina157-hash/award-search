@@ -1,4 +1,4 @@
-// 「📷 貼上截圖」 in the 「請 AI 助理查官網」 card (cxmuse.js) for 國泰、華航、長榮、星宇: the owner opens the airline's own
+// 「貼上截圖」 in the 「請 AI 助理查官網」 card (cxmuse.js) for 國泰、華航、長榮、星宇: the owner opens the airline's own
 // award page or app himself, takes a screenshot and picks it here (or pastes it with Ctrl+V). The page shrinks it to a
 // ≤1600 px JPEG, sends it with the card's route, dates and cabin to /api/nl/image (lib/nlimage.js: the 一句話搜尋 model
 // reads it; owner only, own daily cap; the image is never kept) and puts the lines that come back into 「貼上 AI 助理的
@@ -36,7 +36,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     html(t) {
       if (!t || !CXS_AIRS.includes(t.id) || !on()) return '';
       return `<div class="cxs" data-cxs="${esc(t.id)}">
-        <div class="cxs-row"><button type="button" class="outline" data-cxs-pick>📷 貼上截圖<small>用 AI 讀圖・每張${CXS_COST}</small></button>
+        <div class="cxs-row"><button type="button" class="outline" data-cxs-pick>${icon('camera')}貼上截圖<small>用 AI 讀圖・每張${CXS_COST}</small></button>
           <input type="file" accept="image/*" data-cxs-file hidden>
           <span class="hint">自己開${esc(t.site)}截下哩程日曆，網站讀成下面的日曆；圖不會保存。</span></div>
         <div class="cxs-stage" hidden><img alt="要讀的截圖"><div><button type="button" class="outline" data-cxs-go>用 AI 讀這張（${CXS_COST}）</button><button type="button" class="linklike" data-cxs-cancel>取消</button></div></div>
@@ -129,7 +129,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     if (e.target.closest('[data-cxs-go]')) { readShot(cxs.file); return; }
     if (e.target.closest('[data-cxs-cancel]')) { unstage(); say(''); }
   });
-  // Picking a file is the click on 「📷 貼上截圖」 carried through: read it at once.
+  // Picking a file is the click on 「貼上截圖」 carried through: read it at once.
   results.addEventListener('change', (e) => {
     if (!e.target.matches?.('[data-cxs-file]')) return;
     const file = e.target.files?.[0];

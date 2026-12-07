@@ -59,6 +59,56 @@ code { background: var(--surface-2); padding: 1px 6px; border-radius: 6px; font-
 
 /* ---------- header ---------- */
 .top { background: linear-gradient(90deg, var(--top-from), var(--top-to)); color: #fff; position: sticky; top: 0; z-index: 10; }
+/* ---------- r11 外觀與圖示 ---------- */
+/* Line icons (icons.js; inline in index.html): stroked in currentColor, so they follow the text colour and dark mode. */
+.ic { width: 18px; height: 18px; flex: none; vertical-align: -.22em; margin-right: .35em; }
+.logo .ic { width: 19px; height: 19px; margin: 0; vertical-align: 0; }
+.acct-btn .ic, .tabs .ic { margin: 0; }
+.tabs .ic { display: none; }
+#fav-btn.on .ic { fill: currentColor; }
+.hw-bell .ic { margin-right: 0; }
+.nl-head b .ic { vertical-align: -.25em; }
+/* The bottom tab bar's height (0 where there is none): body padding, #toast and anything else kept clear of it use it. */
+:root { --btabs-h: 0px; }
+/* Leaflet's panes (z-index 400–1000) stay inside their map, under the sticky header and the bottom tab bar. */
+.leaflet-container { isolation: isolate; }
+/* Each tab's hero has its own picture where 航線查詢 draws the sun (and no ✈ beside it). */
+.hero.has-art { --sun-r: 0px; }
+.hero.has-art::after { content: none; }
+.hero-art { position: absolute; z-index: 0; right: 94px; top: 10px; width: 112px; height: 112px; pointer-events: none; overflow: visible; background: radial-gradient(circle closest-side, var(--sun-glow) 55%, transparent); }
+.hero-art .ha-1 { fill: var(--sun); }
+.hero-art .ha-2 { fill: var(--sun-2); }
+.hero-art .ha-3 { fill: var(--sun-core); }
+.hero-art .ha-w { fill: var(--hero-text); }
+.hero-art .ha-n { fill: var(--hero-from); }
+.hero-art .ha-soft { opacity: .8; }
+.hero-art .ha-l, .hero-art .ha-o { fill: none; stroke: var(--hero-from); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hero-art .ha-o { stroke: var(--sun-2); }
+.hero-art .ha-thin { stroke-width: 2.2; opacity: .6; }
+.hero-art .ha-thick { stroke-width: 6; }
+.hero-art .ha-dash { stroke-dasharray: 5 6; }
+.hero-art .ha-dash2 { stroke-dasharray: 10 6; stroke-width: 4; }
+@media (max-width: 640px) {
+  .hero-art { right: 8px; top: 4px; width: 52px; height: 52px; }
+  /* Phones: an app-style bar of the seven tabs at the bottom (the same tablist, moved by CSS); the top bar keeps the
+     logo, the name and the account button. It slides away while typing, so the keyboard's suggestions stay clear. */
+  :root { --btabs-h: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  html { scroll-padding-bottom: var(--btabs-h); }
+  body { padding-bottom: var(--btabs-h); }
+  .top-inner > .brand > span:last-child { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: nowrap; font-size: 1.05rem; }
+  .top-inner > .acct { margin-left: auto; }
+  .top-inner > .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; height: var(--btabs-h); margin: 0; padding: 6px 2px calc(6px + env(safe-area-inset-bottom, 0px)); display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 0; border-radius: 0; background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgb(0 0 0 / .07); overflow: hidden; transition: transform .2s ease; }
+  .top-inner > .tabs > button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-width: 0; min-height: 0; height: 50px; padding: 0; border-radius: 10px; background: none; color: var(--muted); font-size: .72rem; font-weight: 500; line-height: 1.2; }
+  .top-inner > .tabs > button:hover { color: var(--text); }
+  .top-inner > .tabs > button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .top-inner > .tabs > button .ic { display: block; width: 48px; height: 28px; padding: 3px 13px; border-radius: 999px; stroke-width: 1.8; transition: background .15s; }
+  .top-inner > .tabs > button[aria-selected="true"] { background: none; color: var(--accent); font-weight: 700; }
+  .top-inner > .tabs > button[aria-selected="true"] .ic { background: var(--accent-soft); }
+  :root:has(:is(input:not([type=checkbox], [type=radio], [type=range], [type=hidden], [type=button], [type=submit]), textarea, [contenteditable="true"]):focus) .top-inner > .tabs { transform: translateY(105%); }
+  #toast { bottom: calc(16px + var(--btabs-h)); }
+  .top-inner .acct-menu { top: calc(var(--hdr-h, 56px) + 4px); max-height: calc(100dvh - var(--hdr-h, 56px) - var(--btabs-h) - 12px); }
+}
+@media (max-width: 640px) and (prefers-reduced-motion: reduce) { .top-inner > .tabs { transition: none; } }
 .top-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 10px; }
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; letter-spacing: .02em; }
 .logo { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, var(--sun), var(--sun-2)); color: #ffffff; font-size: 1rem; transform: rotate(-20deg); box-shadow: 0 2px 8px rgb(255 140 66 / .45); }

@@ -413,7 +413,7 @@ function tripPlanExtras(p) {
 }
 function tripActionsHtml(p) {
   const paste = typeof nl !== 'undefined' && nl.on && nlOwnerHere();
-  return `${p.legs.length ? '<button type="button" class="outline" data-tp-ics>📅 匯出行事曆（.ics）</button>' : ''}${paste ? '<button type="button" class="outline" data-tp-paste>📋 貼上確認信，用 AI 讀</button>' : ''}`;
+  return `${p.legs.length ? `<button type="button" class="outline" data-tp-ics>${icon('calendar')}匯出行事曆（.ics）</button>` : ''}${paste ? `<button type="button" class="outline" data-tp-paste>${icon('clipboard')}貼上確認信，用 AI 讀</button>` : ''}`;
 }
 function tpPasteHtml() {
   if (!tp.paste) return '';

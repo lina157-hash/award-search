@@ -204,8 +204,8 @@ const days = (n, f) => Array.from({ length: n }, (_, i) => [1_790_000_000 + i * 
 test('X2: the advice follows Google\'s level and points at 追蹤降價 when the site has it', () => {
   assert.equal(cv.cvVerdict('low').text, '現在買划算。');
   assert.equal(cv.cvVerdict('low').lead, '比平常便宜');
-  assert.match(cv.cvVerdict('typical', { watch: true }).text, /選好航班後按「📉 追蹤降價」，降價時通知你/);
-  assert.match(cv.cvVerdict('high', { watch: true }).text, /^建議先別急著買，選好航班後按「📉 追蹤降價」/);
+  assert.match(cv.cvVerdict('typical', { watch: true }).text, /選好航班後按「追蹤降價」，降價時通知你/);
+  assert.match(cv.cvVerdict('high', { watch: true }).text, /^建議先別急著買，選好航班後按「追蹤降價」/);
   assert.doesNotMatch(cv.cvVerdict('high', { watch: false }).text, /追蹤降價/, 'no price watch on this site: not mentioned');
   assert.equal(cv.cvVerdict(undefined), null);
   const html = cv.cashVerdictHtml({ level: 'high', history: [] }, { watch: true });

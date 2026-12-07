@@ -14,12 +14,12 @@ const hwUnit = (kind) => (kind === 'hotel' ? '個入住日' : '家飯店');
 function hwPanelHtml() {
   if (!cashCfg.hotelWatch) return '';
   return `<details class="alerts-panel" id="hw-panel">
-      <summary>🔔 飯店點數房提醒 <span id="hw-count"></span></summary>
+      <summary>${icon('bell')}飯店點數房提醒 <span id="hw-count"></span></summary>
       <div id="hw-body" class="alerts-body"><p class="hint">載入中…</p></div>
     </details>`;
 }
-const hwBarButton = () => (cashCfg.hotelWatch ? '<button type="button" class="outline small" data-hw-area>🔔 有點數房時通知我</button>' : '');
-const hwCardButton = (h) => (cashCfg.hotelWatch && hwOwner() ? `<button type="button" class="outline hw-bell" data-hw-hotel="${esc(h.id)}" aria-expanded="false" aria-label="有點數房時提醒我" title="有點數房時提醒我">🔔<span> 提醒我</span></button>` : '');
+const hwBarButton = () => (cashCfg.hotelWatch ? `<button type="button" class="outline small" data-hw-area>${icon('bell')}有點數房時通知我</button>` : '');
+const hwCardButton = (h) => (cashCfg.hotelWatch && hwOwner() ? `<button type="button" class="outline hw-bell" data-hw-hotel="${esc(h.id)}" aria-expanded="false" aria-label="有點數房時提醒我" title="有點數房時提醒我">${icon('bell')}<span> 提醒我</span></button>` : '');
 
 // The form for a new watch: the search's dates and nights as they are, a points ceiling and an address, both optional.
 function hwFormHtml(t) {
@@ -89,7 +89,7 @@ async function hwLoad() {
     const body = await cashApi('/api/hotel-watch', { pass: HW_PASS });
     hwList = body.watches || [];
     $('#hw-count').textContent = hwList.length ? `（${hwList.length}）` : '';
-    box.innerHTML = (hwList.length ? `<ul class="alert-list">${hwList.map(hwItemHtml).join('')}</ul>` : '<p class="hint">還沒有提醒。搜尋飯店後，按結果上方的「🔔 有點數房時通知我」，或飯店卡片上的「🔔 提醒我」。</p>')
+    box.innerHTML = (hwList.length ? `<ul class="alert-list">${hwList.map(hwItemHtml).join('')}</ul>` : '<p class="hint">還沒有提醒。搜尋飯店後，按結果上方的「有點數房時通知我」，或飯店卡片上的「提醒我」。</p>')
       + `<div class="alert-foot">${hwList.length ? `<button type="button" class="outline" data-hw-run>立即檢查全部（用 ${hwList.length} 次查詢）</button>` : ''}<span class="hint">每天早上 8 點多（台灣時間）自動檢查${body.email ? '並寄信' : ''}，每個提醒用 1 次 rooms.aero 查詢；最多 ${body.max || 5} 個${body.used ? `。今天的檢查用了 ${body.used}／${body.cap} 次` : ''}。</span></div>`;
   } catch (err) {
     box.innerHTML = `<p class="status error">${esc(err.message)}</p>`;

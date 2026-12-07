@@ -96,7 +96,9 @@ test('the card is the only hook; 請 AI 助理查官網 is one of its actions an
     assert.deepEqual(others, [], id);
   }
   assert.match(card, /id="cxc-card"/);
-  assert.match(card, /if \(p\.muse\?\.available\(\) && ownerHere\(\)\) out\.push\(\['ai', '🤖 請 AI 助理查官網'\]\)/);
+  assert.match(card, /if \(p\.muse\?\.available\(\) && ownerHere\(\)\) out\.push\(\['ai', '請 AI 助理查官網'\]\)/);
+  // Its button carries the bot line icon (icons.js) in place of the old 🤖.
+  assert.match(card, /\$\{k === 'ai' && typeof icon === 'function' \? icon\('bot'\) : ''\}\$\{esc\(label\)\}/);
   assert.match(card, /if \(k === 'ai'\) return ownerHere\(\)/);
   assert.match(card, /const ownerHere = \(\) => Boolean\(store\.get\(PASS_KEY, ''\) \|\| \(typeof acct === 'object' && acct\.status\?\.unlocked\) \|\| !cashCfg\.locked\)/);
   // 經香港轉機 spends seats.aero calls only from the button inside its panel, which says so.

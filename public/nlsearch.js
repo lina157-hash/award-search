@@ -36,7 +36,7 @@ function nlRender() {
   // One line until opened, so the form's 搜尋機位 stays on a phone's first screen; it opens by itself once it has been
   // used (and stays the way the owner last left it).
   $('#search-form').insertAdjacentHTML('beforebegin', `<details class="nl-card" id="nl-card" ${store.get(NL_OPEN_KEY, false) ? 'open' : ''}>
-    <summary class="nl-head"><b id="nl-title">✨ 一句話找機票</b><span>用中文描述就好，會幫你填好下面的條件</span></summary>
+    <summary class="nl-head"><b id="nl-title">${icon('sparkle')}一句話找機票</b><span>用中文描述就好，會幫你填好下面的條件</span></summary>
     <form class="nl-row" id="nl-form" autocomplete="off">
       <input id="nl-q" type="text" maxlength="100" enterkeyhint="go" aria-labelledby="nl-title"
         placeholder="用一句話說你想怎麼飛，例如：明年過年台北飛東京商務艙">

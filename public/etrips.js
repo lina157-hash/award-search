@@ -174,7 +174,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-form')) {
 
   // index.html has the panel already (this script loads after the page, with the search scripts).
   if (!$('#combo-panel')) $('#plan-panel').insertAdjacentHTML('afterend', `<details class="alerts-panel" id="combo-panel">
-      <summary>🧭 中停／開口組合</summary><div id="combo-body" class="alerts-body"><p class="hint">載入中…</p></div></details>`);
+      <summary>${icon('route')}中停／開口組合</summary><div id="combo-body" class="alerts-body"><p class="hint">載入中…</p></div></details>`);
   const comboPanel = $('#combo-panel');
   const comboOpen = () => {
     if (!comboPanel.open) return;

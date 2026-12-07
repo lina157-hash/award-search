@@ -350,7 +350,7 @@ function fstBind(host) {
     if (!leg || !fstFlights(leg.flights).length) continue;
     any = true;
     const cell = b.closest('tr')?.children[1];
-    if (cell && !$('.fst-acts', cell)) cell.insertAdjacentHTML('beforeend', `<span class="fst-acts"><button type="button" class="linklike" data-fst="status" data-fst-leg="${i}">✈ 查航班動態</button><button type="button" class="linklike" data-fst="delays" data-fst-leg="${i}">這班過去準點率</button></span>`);
+    if (cell && !$('.fst-acts', cell)) cell.insertAdjacentHTML('beforeend', `<span class="fst-acts"><button type="button" class="linklike" data-fst="status" data-fst-leg="${i}">${icon('plane')}查航班動態</button><button type="button" class="linklike" data-fst="delays" data-fst-leg="${i}">這班過去準點率</button></span>`);
     if (fstOpen.has(fstKey(leg))) fstDraw(i);
   }
   // Under the plan's own total (a friend's shared plan may be drawn above it).

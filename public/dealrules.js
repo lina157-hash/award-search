@@ -17,7 +17,7 @@ function dealRulesMount(host) {
   if (!drOn()) return;
   const h = $('.deals-head .section-title', host);
   if (h && !$('.dr-link', h)) {
-    h.insertAdjacentHTML('beforeend', ' <button type="button" class="linkish dr-link" aria-haspopup="dialog">🎯 我的條件通知</button>');
+    h.insertAdjacentHTML('beforeend', ` <button type="button" class="linkish dr-link" aria-haspopup="dialog">${icon('target')}我的條件通知</button>`);
     $('.dr-link', h).addEventListener('click', drOpen);
   }
   if (drState.data) drHighlight(host);
@@ -68,7 +68,7 @@ function drDialog() {
 async function drOpen() {
   const dlg = drDialog();
   const body = $('#dr-body');
-  body.innerHTML = '<h2 id="dr-title">🎯 我的條件通知</h2><p class="hint">載入中…</p>';
+  body.innerHTML = '<h2 id="dr-title">我的條件通知</h2><p class="hint">載入中…</p>';
   if (!dlg.open) dlg.showModal();
   $('.acct-x', dlg).focus();
   try { drRender(await drLoad()); } catch (e) { body.insertAdjacentHTML('beforeend', `<p class="acct-err">${esc(e.message)}</p>`); }
@@ -100,7 +100,7 @@ function drFormHtml(r = {}) {
 function drRender(d, note = '') {
   const body = $('#dr-body');
   const rules = d.rules || [];
-  body.innerHTML = `<h2 id="dr-title">🎯 我的條件通知</h2>
+  body.innerHTML = `<h2 id="dr-title">我的條件通知</h2>
     <p class="hint">今日好康每天早晚各更新一次，每次都會用你的條件比對<b>全部</b>查到的位子（不只最便宜的那幾筆），不會多用查詢。符合的同一筆只通知一次，並在今日好康最上面標出來。</p>
     <section class="acct-sec"><h3>我的條件（${rules.length}／${d.max || 10}）</h3>
       ${rules.length ? `<ul class="alert-list dr-list">${rules.map((r) => `<li data-rid="${esc(r.id)}"><div><b>${esc(r.label)}</b></div><div class="alert-actions"><button type="button" class="outline" data-dr-edit="${esc(r.id)}">修改</button><button type="button" class="outline" data-dr-del="${esc(r.id)}">刪除</button></div></li>`).join('')}</ul>` : '<p class="hint">還沒有條件。例如：歐洲・商務艙・8 萬哩內・長榮或星宇自家飛・至少 2 位。</p>'}

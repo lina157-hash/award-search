@@ -211,7 +211,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     if (!st.legs) {
       const days = dayCount(st.share.get('s'), st.share.get('e') || st.share.get('s'));
       return `<div class="pos-box cx-box">
-        <button type="button" class="outline" id="cx-run" ${st.busy ? 'disabled' : ''}>${st.busy ? '查詢中…' : '✈ 查經香港轉機的國泰座位（用 2 次查詢）'}</button>
+        <button type="button" class="outline" id="cx-run" ${st.busy ? 'disabled' : ''}>${st.busy ? '查詢中…' : icon('plane') + '查經香港轉機的國泰座位（用 2 次查詢）'}</button>
         <span class="hint">分開查 ${route(o)}→HKG 和 HKG→${route(d)} 的國泰航班，再依日期配對${days > 150 ? '；日期範圍很長時每段可能多用 1 次' : ''}</span></div>`;
     }
     const c = state.cabin;

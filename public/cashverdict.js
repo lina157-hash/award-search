@@ -33,7 +33,7 @@ const cvTrendText = (t) => (!t ? '' : t.dir === 'up' ? `過去兩週在漲（約
 
 // The advice for Google's level, or null for a level it did not give.
 function cvVerdict(level, { watch = false } = {}) {
-  const later = watch ? '選好航班後按「📉 追蹤降價」，降價時通知你' : '可以過幾天再查一次';
+  const later = watch ? '選好航班後按「追蹤降價」，降價時通知你' : '可以過幾天再查一次';
   if (level === 'low') return { cls: 'good', lead: '比平常便宜', text: '現在買划算。' };
   if (level === 'typical') return { cls: '', lead: '價格一般', text: `不急的話，${later}。` };
   if (level === 'high') return { cls: 'bad', lead: '比平常貴', text: `建議先別急著買，${later}。` };

@@ -80,7 +80,7 @@ async function renderCronLine() {
   } catch { el.hidden = true; } finally { cronState.busy = false; }
 }
 function mountCronLine() {
-  $('#version-line')?.insertAdjacentHTML('afterend', '<p class="cron-line" id="cron-line" hidden></p><p class="cron-line"><button type="button" class="linkish" id="foot-admin" hidden>🗂️ 帳號管理</button></p>');
+  $('#version-line')?.insertAdjacentHTML('afterend', `<p class="cron-line" id="cron-line" hidden></p><p class="cron-line"><button type="button" class="linkish" id="foot-admin" hidden>${icon('folder')}帳號管理</button></p>`);
   $('#foot-admin')?.addEventListener('click', () => admOpen());
   whenReady().then(renderCronLine);
   // Follows the passcode and the account's unlock, like 今日好康's 立即更新.

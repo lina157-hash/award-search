@@ -42,7 +42,7 @@ const awReach = (id) => (typeof reach === 'function' && data.points?.calc ? reac
 function awMount() {
   const form = $('#explore-form');
   if (!form || $('#aw-panel')) return;
-  form.insertAdjacentHTML('afterend', `<details class="alerts-panel" id="aw-panel" hidden><summary>🌏 哪裡都好 <span>（只有你能用）</span></summary><div id="aw-body" class="alerts-body"></div></details>`);
+  form.insertAdjacentHTML('afterend', `<details class="alerts-panel" id="aw-panel" hidden><summary>${icon('globe')}哪裡都好 <span>（只有你能用）</span></summary><div id="aw-body" class="alerts-body"></div></details>`);
   $('#aw-panel').addEventListener('toggle', (e) => { if (e.target.open) awOpen(); });
 }
 // Shown on the owner's device only; follows the passcode as it is entered or cleared.

@@ -139,4 +139,4 @@ function admConfirm(kind, email) {
   $('button[value=cancel]', f).focus();
 }
 
-ACCT_MENU_EXTRA.push({ m: 'admin', label: '🗂️ 帳號管理', show: admOwnerHere, run: admOpen });
+ACCT_MENU_EXTRA.push({ m: 'admin', label: `${icon('folder')}帳號管理`, show: admOwnerHere, run: admOpen });

@@ -463,7 +463,7 @@ function releaseNoticeHtml(programs, start, end, route) {
   if (!list.length) return '';
   return `<details class="release"><summary>有 ${list.length} 個計畫還沒開放你查的部分日期</summary>
     <ul>${list.map((n) => `<li>${esc(programName(n.program))}：約 ${n.days} 天前開放，${mmdd(n.first)} 的座位約 <b>${n.opens.slice(0, 4) !== isoDate(0).slice(0, 4) ? `${n.opens.slice(0, 4)}/` : ''}${mmdd(n.opens)}</b> 開放
-      <button type="button" class="linklike" data-ics="${esc(n.program)}|${n.opens}|${n.first}|${esc(route)}">📅 加入行事曆</button></li>`).join('')}</ul>
+      <button type="button" class="linklike" data-ics="${esc(n.program)}|${n.opens}|${n.first}|${esc(route)}">${icon('calendar')}加入行事曆</button></li>`).join('')}</ul>
     <p class="hint">天數依各計畫公告或常見整理，實際開放時間可能差一兩天。</p></details>`;
 }
 
@@ -1463,7 +1463,7 @@ function renderDeals() {
     const s = date < isoDateFrom(isoDate(0), 3) ? isoDate(0) : isoDateFrom(date, -3);
     applyShare(new URLSearchParams({ o, d, s, e: isoDateFrom(date, 3), c: dealsState.cabin }));
   }));
-  if (typeof dealSubMount === 'function') dealSubMount(host); // 📬 每天寄給我 (dealsub.js)
+  if (typeof dealSubMount === 'function') dealSubMount(host); // 每天寄給我 (dealsub.js)
   if (typeof dealRulesMount === 'function') dealRulesMount(host); // 🎯 我的條件 (dealrules.js)
   if (typeof ttUpcomingMount === 'function') ttUpcomingMount(host); // 即將開航 (flightdata.js)
 }
@@ -1749,7 +1749,7 @@ function renderPlan() {
       <div class="plan-actions"><button type="button" class="primary small" id="plan-import">存成我的行程</button><button type="button" class="outline" id="plan-dismiss">不用了</button></div></div>` : ''}
     <label class="field plan-name">行程名稱<input id="plan-name" maxlength="40" value="${esc(plan.name)}"></label>
     ${planHtml(plan, true)}
-    ${plan.legs.length ? `<div class="plan-actions"><button type="button" class="outline" id="plan-share">🔗 複製行程連結</button>${typeof tripActionsHtml === 'function' ? tripActionsHtml(plan) : ''}<button type="button" class="outline" id="plan-clear">清空</button></div>`
+    ${plan.legs.length ? `<div class="plan-actions"><button type="button" class="outline" id="plan-share">${icon('link')}複製行程連結</button>${typeof tripActionsHtml === 'function' ? tripActionsHtml(plan) : ''}<button type="button" class="outline" id="plan-clear">清空</button></div>`
     : typeof tripActionsHtml === 'function' && tripActionsHtml(plan) ? `<div class="plan-actions">${tripActionsHtml(plan)}</div>` : ''}
     ${typeof tpPasteHtml === 'function' ? tpPasteHtml() : ''}`;
   $('#plan-name').addEventListener('change', (e) => { plan.name = e.target.value.trim().slice(0, 40) || '我的行程'; store.set(PLAN_KEY, plan); });
@@ -1935,7 +1935,7 @@ async function loadWatches() {
         <div class="hint">${w.flights ? `追蹤 ${esc(w.flights.replace(/\+/g, '、'))}` : '追蹤最便宜票價'}・${w.everyDays === 1 ? '每天' : `每 ${w.everyDays} 天`}查一次${w.paused ? `・<b class="warn">${w.paused === 'cap' ? '本月追蹤額度用完，下個月繼續' : 'SerpApi 額度快用完，暫停中'}</b>` : ''}：現在 <b>${money(w.lastPrice)}</b>${diff ? `（比開始時${diff < 0 ? `<b class="new">便宜 NT$${fmt(-diff)}</b>` : `貴 NT$${fmt(diff)}`}）` : ''}${w.lastLowest && w.lastLowest < (w.lastPrice || Infinity) ? `；同天最低 ${money(w.lastLowest)}` : ''}${w.pickedGone ? '；原航班已查不到，改看最低價' : ''}　${w.lastRun ? `${ago(w.lastRun)}檢查` : ''}${w.lastError ? `　⚠ ${esc(w.lastError)}` : ''}</div>
         <div class="alert-actions">${sparkline((w.history || []).map(([d, p]) => [d, p]))}<button type="button" class="outline" data-wdel="${esc(w.id)}">停止追蹤</button></div>
       </li>`;
-    }).join('')}</ul><p class="hint">本月追蹤已用 ${body.used || 0} / ${body.cap} 次查價額度。</p>` : '<p class="hint">還沒有追蹤。在查現金票選好航班後，按「📉 追蹤降價」。</p>';
+    }).join('')}</ul><p class="hint">本月追蹤已用 ${body.used || 0} / ${body.cap} 次查價額度。</p>` : '<p class="hint">還沒有追蹤。在查現金票選好航班後，按「追蹤降價」。</p>';
     if (typeof notifyLineHtml === 'function') box.insertAdjacentHTML('beforeend', notifyLineHtml()); // 通知狀態 (notify.js)
     $$('[data-wdel]', box).forEach((b) => b.addEventListener('click', async () => {
       try { await cashApi(`/api/watch?id=${encodeURIComponent(b.dataset.wdel)}`, { pass: '降價追蹤', method: 'DELETE' }); toast('已停止追蹤'); loadWatches(); } catch (err) { toast(err.message); }

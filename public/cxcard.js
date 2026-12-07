@@ -3,7 +3,7 @@
 // Miles rows, else the chart's 「約」 from app.js's estimate rows and cxauto's all-Cathay itineraries) and the days with
 // Cathay seats. Under the lines, 國泰官網實查 (cxlive.js) when the owner saved some. Then the actions, each opening one
 // panel inside the card: 看日曆 (cxauto.js), 補查 (cxfill.js), 經香港轉機 (cxfill.js; its 2 seats.aero calls run only on
-// the button inside, which says so) and, for the owner only, 🤖 請 AI 助理查官網 (cxmuse.js). Spends nothing itself.
+// the button inside, which says so) and, for the owner only, 請 AI 助理查官網 (cxmuse.js). Spends nothing itself.
 // Loaded last of app.js's SEARCH_SCRIPTS; renderSearch asks it for the card through cxBadgeHtml.
 
 // ---------- pure logic (test/cxcard.test.js) ----------
@@ -53,7 +53,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     const fill = p.fill?.info(c);
     if (fill) out.push(['fill', `補查 ${fill.days} 天`]);
     if (p.hkg?.offered()) out.push(['hkg', '經香港轉機']);
-    if (p.muse?.available() && ownerHere()) out.push(['ai', '🤖 請 AI 助理查官網']);
+    if (p.muse?.available() && ownerHere()) out.push(['ai', '請 AI 助理查官網']);
     return out;
   }
   function panelHtml(k, c) {
@@ -95,7 +95,7 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
       ${rows.length ? `<ul class="cxc-rows">${rows.map((x) => rowHtml(x, c, total, x === lead)).join('')}</ul>` : ''}
       ${open ? '' : moreBtn}
       <div id="cx-live">${live}</div>
-      ${acts.length ? `<div class="cxc-acts">${acts.map(([k, label]) => `<button type="button" class="cxc-act${k === 'ai' ? ' cxc-ai' : ''}" data-cxc="${k}" aria-expanded="${k === cc.open}" aria-controls="cxc-panel">${esc(label)}</button>`).join('')}</div>` : ''}
+      ${acts.length ? `<div class="cxc-acts">${acts.map(([k, label]) => `<button type="button" class="cxc-act${k === 'ai' ? ' cxc-ai' : ''}" data-cxc="${k}" aria-expanded="${k === cc.open}" aria-controls="cxc-panel">${k === 'ai' && typeof icon === 'function' ? icon('bot') : ''}${esc(label)}</button>`).join('')}</div>` : ''}
       ${open ? moreBtn : ''}
       <div class="cxc-panel" id="cxc-panel"${panel ? '' : ' hidden'}>${panel}</div>
     </section>`;

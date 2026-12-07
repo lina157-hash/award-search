@@ -1,4 +1,4 @@
-// 今日好康每日信: the 「📬 每天寄給我」 link next to the 今日好康 heading opens a small dialog to get the deals by mail
+// 今日好康每日信: the 「每天寄給我」 link next to the 今日好康 heading opens a small dialog to get the deals by mail
 // once a day (signed-in accounts, verified email), plus, for the owner, the linked Telegram / LINE. The same switch sits
 // in 帳號設定. The unsubscribe link in each mail (/#unsub=<token>) is handled here, without signing in: the page asks
 // first and posts only on a click, so mail scanners that open links (and run the page) unsubscribe nobody.
@@ -17,7 +17,7 @@ const DSUB_ERR = { full: '名額已滿', 'no-mail': '網站還沒設定寄信服
 function dealSubMount(host) {
   const h = $('.deals-head .section-title', host);
   if (!h || $('.dsub-link', h)) return;
-  h.insertAdjacentHTML('beforeend', ' <button type="button" class="linkish dsub-link" aria-haspopup="dialog">📬 每天寄給我</button>');
+  h.insertAdjacentHTML('beforeend', ` <button type="button" class="linkish dsub-link" aria-haspopup="dialog">${icon('mail')}每天寄給我</button>`);
   $('.dsub-link', h).addEventListener('click', dsubOpen);
 }
 
@@ -35,12 +35,12 @@ function dsubDialog() {
 async function dsubOpen() {
   const dlg = dsubDialog();
   const body = $('#dsub-body');
-  body.innerHTML = '<h2 id="dsub-title">📬 今日好康每日信</h2><p class="hint">載入中…</p>';
+  body.innerHTML = '<h2 id="dsub-title">今日好康每日信</h2><p class="hint">載入中…</p>';
   if (!dlg.open) dlg.showModal();
   $('.acct-x', dlg).focus();
   let st;
   try { st = await dsubApi('/api/dealsub'); } catch (e) { body.insertAdjacentHTML('beforeend', `<p class="acct-err">${esc(e.message)}</p>`); return; }
-  body.innerHTML = `<h2 id="dsub-title">📬 今日好康每日信</h2>
+  body.innerHTML = `<h2 id="dsub-title">今日好康每日信</h2>
     <p class="hint">每天早上 8 點多整理好後寄一次，有好康才寄：台北出發的商務、頭等艙最便宜獎勵位，和這裡看到的一樣，點一筆就在網站上查那幾天。不用時隨時取消。</p>
     <section class="acct-sec dsub-sec"><h3>Email</h3><div id="dsub-mail"></div></section>
     ${st.owner ? '<section class="acct-sec dsub-sec"><h3>站長的通知 <small class="dsub-tag">只有你看得到</small></h3><div id="dsub-owner"></div></section>' : ''}`;
@@ -138,7 +138,7 @@ function dsubUnsubLink(hash) {
     try {
       const r = await api('/api/dealsub/unsubscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ t }) });
       html = `<p class="ok-big" aria-hidden="true">📭</p><h2 id="dsub-title" class="center">已取消訂閱</h2>
-        <p class="hint center"><b>${esc(r.email)}</b> 不會再收到今日好康每日信。<br>想再收的話，登入後在「今日好康」旁按「📬 每天寄給我」。</p>`;
+        <p class="hint center"><b>${esc(r.email)}</b> 不會再收到今日好康每日信。<br>想再收的話，登入後在「今日好康」旁按「每天寄給我」。</p>`;
     } catch (e) {
       html = `<p class="ok-big" aria-hidden="true">⚠️</p><h2 id="dsub-title" class="center">取消訂閱沒有完成</h2><p class="hint center">${esc(e.message)}</p>`;
     }

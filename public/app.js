@@ -1290,7 +1290,7 @@ async function loadAlerts() {
         <div><b>${esc(alertSummary(a))}</b>${alertFilterText(a) ? `<small>${esc(alertFilterText(a))}</small>` : ''}${a.email ? `<small>→ ${esc(a.email)}</small>` : '<small>只在網站顯示</small>'}</div>
         <div class="hint">${a.lastRun ? `上次檢查 ${ago(a.lastRun)}：有位 ${a.lastFound ?? '—'} 筆${a.lastNew ? `，<b class="new">新增 ${a.lastNew} 筆</b>` : ''}` : '尚未檢查'}${a.lastError ? `　⚠ ${esc(a.lastError)}` : ''}</div>
         <div class="alert-actions"><button type="button" class="outline" data-open="${esc(alertShare(a))}">查看</button><button type="button" class="outline" data-edit="${esc(a.id)}" aria-expanded="false">修改</button><button type="button" class="outline" data-del="${esc(a.id)}">刪除</button></div>
-      </li>`).join('')}</ul>` : '<p class="hint">還沒有提醒。搜尋一條航線後，按結果上方的「🔔 新機位通知」。</p>')
+      </li>`).join('')}</ul>` : '<p class="hint">還沒有提醒。搜尋一條航線後，按結果上方的「新機位通知」。</p>')
       + `<div class="alert-foot">${list.length ? '<button type="button" class="outline" id="alerts-run">立即檢查全部</button>' : ''}<span class="hint">每天早上 8 點多（台灣時間）自動檢查${body.email ? '並寄信' : '；尚未設定寄信服務，只會顯示在這裡'}。</span></div>`
       + (typeof notifyLineHtml === 'function' ? notifyLineHtml() : ''); // 通知：Email｜Telegram｜LINE (notify.js)
     $$('[data-open]', box).forEach((b) => b.addEventListener('click', () => applyShare(new URLSearchParams(b.dataset.open))));
@@ -1352,7 +1352,7 @@ function renderSearchFav() {
   const b = $('#fav-btn');
   if (!b) return;
   const on = isFav(tabParams('search'));
-  b.textContent = on ? '★ 已加入常用' : '☆ 加入常用';
+  b.innerHTML = `${icon('star')}${on ? '已加入常用' : '加入常用'}`;
   b.classList.toggle('on', on);
 }
 
@@ -1369,7 +1369,7 @@ function searchQuery(share) {
 // of the buttons and the 🕒 line keeps their room, so the results don't move down when the answer comes.
 function statusActionsHtml(hold = false) {
   const id = (x) => (hold ? '' : ` id="${x}"`);
-  return `<span class="status-actions${hold ? ' status-hold' : ''}"${hold ? ' aria-hidden="true"' : ''}><button type="button" class="outline"${id('alert-btn')}>🔔 新機位通知</button><button type="button" class="outline"${id('to-cash')}>💵 比現金票價</button><details class="more-acts"><summary class="outline" aria-label="更多動作">⋯</summary><div class="more-acts-menu"><button type="button" class="outline"${id('fav-btn')}>☆ 加入常用</button><button type="button" class="outline"${id('share-btn')}>🔗 分享</button></div></details></span>`;
+  return `<span class="status-actions${hold ? ' status-hold' : ''}"${hold ? ' aria-hidden="true"' : ''}><button type="button" class="outline"${id('alert-btn')}>${icon('bell')}新機位通知</button><button type="button" class="outline"${id('to-cash')}>${icon('cash')}比現金票價</button><details class="more-acts"><summary class="outline" aria-label="更多動作">⋯</summary><div class="more-acts-menu"><button type="button" class="outline"${id('fav-btn')}>${icon('star')}加入常用</button><button type="button" class="outline"${id('share-btn')}>${icon('link')}分享</button></div></details></span>`;
 }
 function searchingStatusHtml(autoNote = '') {
   return `<span>${autoNote ? `${esc(autoNote)}<small class="fresh">搜尋中…</small>` : '正在搜尋各哩程計畫的獎勵位…<small class="fresh status-hold" aria-hidden="true">🕒 資料最新 剛剛更新</small>'}</span>${statusActionsHtml(true)}`;
@@ -2707,7 +2707,7 @@ function cashMonthHtml() {
   if (!r || !cashMonthOk(r)) return '';
   const m = cash.month;
   if (!m) {
-    return `<div class="cash-month"><button type="button" class="outline" id="cash-month-btn">📅 看前後幾週每天的最低價（用 1 次查價）</button></div>`;
+    return `<div class="cash-month"><button type="button" class="outline" id="cash-month-btn">${icon('calendar')}看前後幾週每天的最低價（用 1 次查價）</button></div>`;
   }
   if (m.busy) return '<div class="cash-month"><p class="hint">正在查詢每天的最低價…</p></div>';
   if (m.err) return `<div class="cash-month"><p class="status error">${esc(m.err)}</p></div>`;
@@ -2799,7 +2799,7 @@ function renderChosen(box) {
       <div><span>${back ? '來回' : '單程'}總價${r.adults > 1 ? `・${r.adults} 位成人` : ''}${CABIN_LABEL[r.cabin] ? `・${CABIN_LABEL[r.cabin]}` : ''}</span><b>${money(total)}</b>${per ? `<small>每人約 ${money(per)}</small>` : ''}</div>
       <div class="chosen-actions">
         <button type="button" class="outline" id="cash-plan">＋ 加入我的行程</button>
-        ${watchCfg.on ? '<button type="button" class="outline" id="cash-watch">📉 追蹤降價</button>' : ''}
+        ${watchCfg.on ? `<button type="button" class="outline" id="cash-watch">${icon('trend-down')}追蹤降價</button>` : ''}
         ${back ? '<button type="button" class="outline" id="cash-reback">重新選回程</button>' : ''}
         <button type="button" class="outline" id="cash-back">重新選去程</button>
       </div>
@@ -3659,7 +3659,7 @@ const searchScriptsIn = () => SEARCH_SCRIPTS.every((n) => lazyIn.has(n));
 const cxCardComing = () => !lazyIn.has('cxcard') && !lazyOut.has('cxcard');
 const cxWaitHtml = () => `<div class="cxc cxc-wait" aria-hidden="true"><i></i>${state.results.some((r) => /^asiamiles(_est)?$/.test(r.source) && Object.values(r.cabins || {}).some((x) => x?.available && x.miles)) ? '<i class="r"></i>' : ''}<i class="m"></i></div>`;
 // The owner's tools, fetched on the owner's device only (account.js, next to 帳號管理): 哪裡都好 under 區域探索,
-// 今日好康's 🎯 我的條件通知 and the 一句話搜尋 box draw themselves when they arrive and follow the passcode after that.
+// 今日好康's 我的條件通知 and the 一句話搜尋 box draw themselves when they arrive and follow the passcode after that.
 const OWNER_SCRIPTS = ['anywhere', 'dealrules', 'nlsearch'];
 const loadOwnerScripts = () => loadScripts(OWNER_SCRIPTS);
 // /api/config as init got it, for scripts that arrive later and set themselves up from it (nlsearch.js); {} if init failed.

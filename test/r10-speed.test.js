@@ -99,7 +99,7 @@ test('lazy scripts: which have run and which failed, for the 國泰 card placeho
 });
 
 test('the status line keeps the room of its buttons while searching; placeholders keep the footer down', () => {
-  const ctx = { esc };
+  const ctx = { esc, icon: require('../public/icons.js').icon };
   run(ctx, `${grab('app.js', /function statusActionsHtml\(hold = false\) \{[\s\S]*?\n\}/)}\n${grab('app.js', /function searchingStatusHtml\(autoNote = ''\) \{[\s\S]*?\n\}/)}
     this.statusActionsHtml = statusActionsHtml; this.searchingStatusHtml = searchingStatusHtml;`);
   const done = ctx.statusActionsHtml();

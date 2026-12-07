@@ -312,7 +312,7 @@ function mountHeader() {
   const inner = $('.top-inner');
   // index.html carries the button already (so the header doesn't shift); older pages get it inserted here.
   if (!$('#acct')) inner.insertAdjacentHTML('beforeend', `<div class="acct" id="acct" hidden>
-    <button type="button" class="acct-btn" id="acct-btn" aria-haspopup="dialog">👤 登入</button>
+    <button type="button" class="acct-btn" id="acct-btn" aria-haspopup="dialog">${icon('user')}<span class="acct-txt">登入</span></button>
     <div class="acct-menu" id="acct-menu" role="menu" aria-labelledby="acct-btn" hidden></div>
   </div>`);
   $('#acct-btn').addEventListener('click', () => (signedIn() ? toggleMenu() : openAuth('login')));
@@ -340,7 +340,7 @@ function renderHeader() {
     b.setAttribute('aria-expanded', String(!$('#acct-menu').hidden));
     b.setAttribute('aria-label', `帳號：${name}`);
   } else {
-    b.innerHTML = '<span aria-hidden="true">👤</span><span class="acct-txt">登入</span>';
+    b.innerHTML = `${icon('user')}<span class="acct-txt">登入</span>`;
     b.setAttribute('aria-haspopup', 'dialog');
     b.removeAttribute('aria-expanded');
     b.removeAttribute('aria-label');
@@ -368,11 +368,11 @@ function toggleMenu(open = $('#acct-menu').hidden) {
   if (open && signedIn()) {
     const st = acct.status;
     m.innerHTML = `<div class="who"><b>${esc(st.name || st.email)}</b><small>${esc(st.email)}</small></div>${syncLine()}
-      <button type="button" role="menuitem" data-m="wallet">💳 我的點數</button>
-      <button type="button" role="menuitem" data-m="mine">⭐ 常用航線與最近搜尋</button>
-      <button type="button" role="menuitem" data-m="plan">🧳 我的行程</button>
-      <button type="button" role="menuitem" data-m="alerts">🔔 機位提醒與降價追蹤</button>
-      <button type="button" role="menuitem" data-m="settings">⚙️ 帳號設定（改密碼、Telegram）</button>
+      <button type="button" role="menuitem" data-m="wallet">${icon('card')}我的點數</button>
+      <button type="button" role="menuitem" data-m="mine">${icon('star')}常用航線與最近搜尋</button>
+      <button type="button" role="menuitem" data-m="plan">${icon('luggage')}我的行程</button>
+      <button type="button" role="menuitem" data-m="alerts">${icon('bell')}機位提醒與降價追蹤</button>
+      <button type="button" role="menuitem" data-m="settings">${icon('sliders')}帳號設定（改密碼、Telegram）</button>
       ${ACCT_MENU_EXTRA.filter((x) => x.show()).map((x) => `<button type="button" role="menuitem" data-m="${x.m}">${x.label}</button>`).join('')}
       <button type="button" role="menuitem" data-m="logout" class="out">登出</button>`;
     m.hidden = false;

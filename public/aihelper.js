@@ -1,4 +1,4 @@
-// 「🤖 交給 AI 助理」 in the flight details dialog: one tap writes a ready-made instruction (in Chinese, with an English
+// 「交給 AI 助理」 in the flight details dialog: one tap writes a ready-made instruction (in Chinese, with an English
 // call script) for an AI assistant that can phone the program's call center, and copies it to the clipboard.
 // Nothing is sent anywhere and no quota is spent: the text is built here from the trip already on screen.
 // Loaded after features.js and sharing the globals of app.js / features.js.
@@ -131,7 +131,7 @@ function aiHelperMount(t, pax, nMain) {
   loadAirports();
   const box = document.createElement('div');
   box.className = 'ai-box';
-  box.innerHTML = `<div class="ai-head"><button type="button" class="outline" aria-expanded="false">🤖 交給 AI 助理</button><span class="ai-ok" role="status"></span></div>
+  box.innerHTML = `<div class="ai-head"><button type="button" class="outline" aria-expanded="false">${icon('bot')}交給 AI 助理</button><span class="ai-ok" role="status"></span></div>
     <div class="ai-more" hidden><pre class="ai-text"></pre><p class="hint">只會複製這段文字，不會把你的資料傳給任何網站，也不花查詢額度。</p></div>`;
   anchor.after(box);
   const btn = $('button', box);
