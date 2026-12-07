@@ -127,7 +127,9 @@ if (typeof document !== 'undefined' && document.getElementById('search-results')
     if (!old && !document.getElementById('am-host')) return; // no results on the page
     const focus = old?.contains(document.activeElement) ? document.activeElement.closest('[data-cxc]')?.dataset.cxc : '';
     const h = cardHtml(state.cabin);
-    if (old) { if (h) old.outerHTML = h; else old.remove(); } else if (h) document.getElementById('am-host').insertAdjacentHTML('afterend', h);
+    // A new card goes first in the 最划算 box (#deals-cx: side by side with the cards on wide screens).
+    const box = document.getElementById('deals-cx');
+    if (old) { if (h) old.outerHTML = h; else old.remove(); } else if (h && box) box.insertAdjacentHTML('afterbegin', h); else if (h) document.getElementById('am-host').insertAdjacentHTML('afterend', h);
     const card = document.getElementById('cxc-card');
     after(card);
     if (focus) card?.querySelector(`[data-cxc="${focus}"]`)?.focus({ preventScroll: true });

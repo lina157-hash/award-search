@@ -1662,7 +1662,7 @@ function resultParts(rows) {
     const x = r.cabins[c];
     return `<button type="button" class="deal" data-id="${esc(r.id)}" data-title="${esc(titleOf(r))}">
       ${(byCost ? r === picks[0] : !allSame && x.miles === lowMiles) ? '<span class="rank">★ 最低</span>' : folded ? `<span class="rank same">${picks.length} 個計畫同價</span>` : ''}
-      <div class="route">${esc(srcName(r.source))}</div>
+      <div class="route">${typeof r11ProgLogo === 'function' ? r11ProgLogo(r.source) : ''}${esc(srcName(r.source))}</div>
       <div class="miles">${fmt(x.miles)} <small>哩起</small>${x.taxes ? `<small class="tax">＋ 稅 ${esc(taxText(x.taxes))}</small>` : ''}</div>
       ${typeof levelTagHtml === 'function' ? levelTagHtml(r, c) : ''}
       <div class="meta">${dayLabel(r.date)} · ${esc(r.origin)} → ${esc(r.destination)}</div>
@@ -1722,8 +1722,8 @@ function renderSearch() {
     ${resultToolsHtml()}
     ${release}
     <div class="res-part" id="am-host">${p.am}</div>
-    ${typeof cxBadgeHtml === 'function' ? cxBadgeHtml(c) : cxCardComing() ? cxWaitHtml() : ''}
-    <div class="res-part" id="deals-host">${p.deals}</div>
+    <div class="deals-cx" id="deals-cx">${typeof cxBadgeHtml === 'function' ? cxBadgeHtml(c) : cxCardComing() ? cxWaitHtml() : ''}
+    <div class="res-part" id="deals-host">${p.deals}</div></div>
     ${typeof gapHtml === 'function' ? gapHtml() : ''}
     <div class="res-part" id="pair-host"></div>
     <details class="cal-fold" id="cal-fold"${calOpen ? ' open' : ''}>
