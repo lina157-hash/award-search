@@ -3,7 +3,7 @@
 // to Telegram / LINE / email, and highlighted here: a 「🎯 符合我的條件」 row above the regions and a mark on matching
 // cards. Behind the passcode like the other owner tools; visitors see nothing of it.
 // Classic script after notify.js; uses the globals of app.js, features.js, account.js and notify.js ($, $$, esc, fmt,
-// api, cashApi, toast, busy, ownerHere, dealsState, renderDeals, applyShare, airportCity, srcName, dayLabel, isoDate,
+// api, cashApi, toast, busy, ownerHere, dealsState, renderDeals, dealRegion, dealLogo, applyShare, airportCity, srcName, dayLabel, isoDate,
 // isoDateFrom, notifyCfg, notifyLineHtml).
 
 const drState = { data: null, at: 0, busy: false };
@@ -41,7 +41,7 @@ function drHighlight(host) {
     if (on && !$('.dm-tag', b)) b.insertAdjacentHTML('beforeend', '<span class="dm-tag">🎯 符合條件</span>');
   });
   if (!hits.length) return;
-  const card = (d) => `<button type="button" class="deal-mini dm-hit" data-dr="${esc(d.origin)}|${esc(d.destination)}|${esc(d.date)}">
+  const card = (d) => `<button type="button" class="deal-mini dm-hit" data-region="${dealRegion(d.region)}" data-dr="${esc(d.origin)}|${esc(d.destination)}|${esc(d.date)}">${dealLogo(d.airlines)}
       <span class="dm-route">${esc(d.origin)} → ${esc(d.destination)} <small>${esc(airportCity(d.destination))}</small></span>
       <span class="dm-miles">${fmt(d.miles)} <small>哩</small>${d.direct ? '<small class="dm-direct">直飛</small>' : ''}</span>
       <span class="dm-meta">${dayLabel(d.date)} · ${esc(srcName(d.source))} · ${esc(d.airlines)}${d.seats ? ` · ${d.seats} 位` : ''}</span>

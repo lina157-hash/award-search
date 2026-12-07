@@ -174,6 +174,7 @@ function initHotels() {
   onAirports(() => { $('#h-where-list').innerHTML = [...hotelPlaces().keys()].map((k) => `<option value="${esc(k)}"></option>`).join(''); });
   form.where.addEventListener('focus', loadAirports, { once: true });
   form.addEventListener('submit', (e) => { e.preventDefault(); searchHotels(); });
+  if (typeof tabRecentMount === 'function') tabRecentMount('hotels'); // 最近搜尋 under the form (tabrecent.js)
 }
 
 async function searchHotels() {
@@ -190,6 +191,7 @@ async function searchHotels() {
   }
   Object.assign(hotelState, { where: f.where.value.trim(), date: f.date.value, flex: Number(f.flex.value), nights: Number(f.nights.value), programs });
   store.set(HOTEL_KEY, { where: hotelState.where, flex: hotelState.flex, nights: hotelState.nights, programs, sort: hotelState.sort });
+  if (typeof tabRecentAdd === 'function') tabRecentAdd('hotels', hotelRecentEntry(hotelState));
   const { date, flex } = hotelState;
   const rooms = programs.filter((k) => ROOMS_PROGRAMS.includes(k));
   const out = $('#hotels-results');
