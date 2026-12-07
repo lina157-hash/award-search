@@ -130,7 +130,7 @@ test('promos.json: registration, registerBy and creditBy fields are well formed'
 
 // ---------- U10: expired rates ----------
 test('p6RateExpired / p6RateInto: 台新 rates after 10/31 are left out; a rate date beats the bank date', () => {
-  const ts = src('taishin-point');
+  const ts = { ...src('taishin-point'), validUntil: '2026-10-31' }; // as in October 2026 (later renewed to 12/31)
   const r = ts.rates.find((x) => x.to === 'asiamiles');
   assert.equal(P6.p6RateExpired(ts, r, '2026-10-31'), false);
   assert.equal(P6.p6RateExpired(ts, r, '2026-11-01'), true);
@@ -142,12 +142,18 @@ test('p6RateExpired / p6RateInto: 台新 rates after 10/31 are left out; a rate 
   assert.ok(!P6.promoTouches({ type: 'transfer', bank: '台新', program: 'asiamiles' }, [ts], [], '2026-11-01'), 'no notice through an expired rate');
 });
 
+// points.json with Taishin's rates ending 10/31, as in October 2026.
+const octPoints = () => {
+  const p = read('points.json');
+  p.calc.sources = p.calc.sources.map((x) => (x.id === 'taishin-point' ? { ...x, validUntil: '2026-10-31' } : x));
+  return p;
+};
 test('features.js transferRates skips expired rates; the calculator never picks one as best', () => {
   const feat = fs.readFileSync(path.join(__dirname, '..', 'public', 'features.js'), 'utf8');
   const fn = feat.match(/function transferRates\(program\) \{[\s\S]*?\n\}/)[0];
   const map = feat.match(/const PROGRAM_TRANSFER = (\{[\s\S]*?\n\});/)[1];
   const run = (today) => vm.runInNewContext(`const PROGRAM_TRANSFER = ${map}; const programKeyOf = (k) => k; ${fn}; transferRates('asiamiles').map((x) => x.source.id)`, {
-    data: { points: read('points.json') }, calcRateExpired: (s, r) => P6.p6RateExpired(s, r, today),
+    data: { points: octPoints() }, calcRateExpired: (s, r) => P6.p6RateExpired(s, r, today),
   });
   assert.ok(run('2026-10-16').includes('taishin-point'));
   assert.ok(!run('2026-11-01').includes('taishin-point'));

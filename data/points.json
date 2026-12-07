@@ -397,14 +397,14 @@
    ],
    "toName": "華航 華夏哩程",
    "ratio": "11 點 = 14 哩",
-   "notes": "官方頁未寫兌換單位（回饋以每 100 點計），兌換後不可取消。比率為活動期間 2026/09/01–2026/10/31 適用；11/1 起的比例官網頁面本站讀不到（台新另有「年末玩旅季」活動頁），待確認。可用台新 Point 與台新 Point（信用卡）合併兌換。",
-   "confidence": "verify",
+   "notes": "兌換後不可取消。比率為台新官網「年末玩旅季」2026/11/01–12/31 活動頁所列（2026-12-07 查）。可用台新 Point 與台新 Point（信用卡）合併兌換。",
+   "confidence": "official",
    "source": {
-    "label": "台新：台新 Point 兌換哩程活動頁",
-    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002286/"
+    "label": "台新：年末玩旅季（台新點數換哩程）",
+    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/"
    },
-   "date": "2026-10-14",
-   "validUntil": "2026-10-31"
+   "date": "2026-12-07",
+   "validUntil": "2026-12-31"
   },
   {
    "bank": "台新",
@@ -414,14 +414,14 @@
    ],
    "toName": "長榮 無限萬哩遊",
    "ratio": "11 點 = 13 哩",
-   "confidence": "verify",
+   "confidence": "official",
    "source": {
-    "label": "台新：台新 Point 兌換哩程活動頁",
-    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002286/"
+    "label": "台新：年末玩旅季（台新點數換哩程）",
+    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/"
    },
-   "date": "2026-10-14",
-   "validUntil": "2026-10-31",
-   "notes": "比率為活動期間 2026/09/01–2026/10/31 適用；11/1 起的比例官網頁面本站讀不到（台新另有「年末玩旅季」活動頁），待確認。可用台新 Point 與台新 Point（信用卡）合併兌換。"
+   "date": "2026-12-07",
+   "validUntil": "2026-12-31",
+   "notes": "比率為台新官網「年末玩旅季」2026/11/01–12/31 活動頁所列（2026-12-07 查）。可用台新 Point 與台新 Point（信用卡）合併兌換。"
   },
   {
    "bank": "台新",
@@ -431,14 +431,14 @@
    ],
    "toName": "亞洲萬里通",
    "ratio": "10 點 = 18 哩",
-   "confidence": "verify",
+   "confidence": "official",
    "source": {
-    "label": "台新：台新 Point 兌換哩程活動頁",
-    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002286/"
+    "label": "台新：年末玩旅季（台新點數換哩程）",
+    "url": "https://www.taishinbank.com.tw/TSB/personal/common/bonus/TSBankBonus-002318/"
    },
-   "date": "2026-10-14",
-   "validUntil": "2026-10-31",
-   "notes": "比率為活動期間 2026/09/01–2026/10/31 適用；11/1 起的比例官網頁面本站讀不到（台新另有「年末玩旅季」活動頁），待確認。亞洲萬里通只能用台新 Point（信用卡）兌換。"
+   "date": "2026-12-07",
+   "validUntil": "2026-12-31",
+   "notes": "比率為台新官網「年末玩旅季」2026/11/01–12/31 活動頁所列（2026-12-07 查）。亞洲萬里通只能用台新 Point（信用卡）兌換。"
   },
   {
    "bank": "台新",
@@ -1677,7 +1677,7 @@
     "bank": "台新",
     "program": "台新 Point",
     "confidence": "official",
-    "note": "官方頁未寫兌換單位（活動回饋以每 100 點計），兌換後不可取消。比率為 2026/09/01–10/31 活動期間適用，11/1 起待確認（官網頁面讀不到）；亞洲萬里通只能用台新 Point（信用卡）。",
+    "note": "兌換後不可取消。比率為 2026/11/01–12/31「年末玩旅季」活動頁所列；亞洲萬里通只能用台新 Point（信用卡）。",
     "rates": [
      {
       "to": "ci",
@@ -1696,7 +1696,7 @@
       "note": "限台新 Point（信用卡）"
      }
     ],
-    "validUntil": "2026-10-31"
+    "validUntil": "2026-12-31"
    },
    {
     "id": "taishin-infinite",
@@ -2037,42 +2037,60 @@
      "b": "qatar",
      "rule": "兩邊都要是會員、年滿 18 歲，帳戶開立 30 天後才能連結；名字、姓氏、生日與 Email 要一致。連結後 1:1 即時入帳、不收費、沒有最低數量",
      "confidence": "official",
-     "source": { "label": "卡達 Privilege Club：Avios 連結帳戶條款（2025-01-29 生效）", "url": "https://www.qatarairways.com/en-qa/Privilege-Club/terms-and-conditions/avios.html" }
+     "source": {
+      "label": "卡達 Privilege Club：Avios 連結帳戶條款（2025-01-29 生效）",
+      "url": "https://www.qatarairways.com/en-qa/Privilege-Club/terms-and-conditions/avios.html"
+     }
     },
     {
      "a": "british",
      "b": "finnair",
      "rule": "Finnair Plus 帳戶要開立滿 30 天、年滿 18 歲，兩邊的名字、姓氏與 Email 要相同，並開啟雙重驗證。1:1、免費、幾乎即時；一般（Basic）會員 12 個月內最多轉 100 萬 Avios",
      "confidence": "official",
-     "source": { "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）", "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways" }
+     "source": {
+      "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）",
+      "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways"
+     }
     },
     {
      "a": "british",
      "b": "iberia",
      "rule": "連結兩邊帳戶後 1:1 即時互轉，次數不限",
      "confidence": "official",
-     "source": { "label": "英航：Transfer your Avios", "url": "https://www.britishairways.com/content/en/us/the-british-airways-club/avios/combine-avios" }
+     "source": {
+      "label": "英航：Transfer your Avios",
+      "url": "https://www.britishairways.com/content/en/us/the-british-airways-club/avios/combine-avios"
+     }
     },
     {
      "a": "british",
      "b": "aerlingus",
      "rule": "連結兩邊帳戶後 1:1 即時互轉，次數不限",
      "confidence": "official",
-     "source": { "label": "英航：Transfer your Avios", "url": "https://www.britishairways.com/content/en/us/the-british-airways-club/avios/combine-avios" }
+     "source": {
+      "label": "英航：Transfer your Avios",
+      "url": "https://www.britishairways.com/content/en/us/the-british-airways-club/avios/combine-avios"
+     }
     },
     {
      "a": "finnair",
      "b": "iberia",
      "rule": "Finnair Plus 帳戶要開立滿 30 天，兩邊姓名相同；1:1、免費",
      "confidence": "official",
-     "source": { "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）", "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways" }
+     "source": {
+      "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）",
+      "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways"
+     }
     },
     {
      "a": "finnair",
      "b": "aerlingus",
      "rule": "Finnair Plus 帳戶要開立滿 30 天，兩邊姓名相同；1:1、免費",
      "confidence": "official",
-     "source": { "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）", "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways" }
+     "source": {
+      "label": "芬航：Finnair Plus 與英航互轉 Avios（2026-06-16 更新）",
+      "url": "https://www.finnair.com/in-en/finnair-plus/buy--transfer-or-exchange-avios/transfer-avios-between-finnair-and-british-airways"
+     }
     }
    ]
   },

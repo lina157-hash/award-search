@@ -210,6 +210,12 @@ const dataSrc = () => ({
   promos: read('promos.json').promos, history: read('promos-history.json').promos, log: read('changes.json').log,
   changes: read('changes.json').changes, alliances: read('alliances.json').alliances, transfers: read('points.json').transfers,
 });
+// The data as it was in October 2026: Taishin's point rates then ran to 10/31 (later renewed to 12/31).
+const octSrc = () => {
+  const s = dataSrc();
+  s.transfers = s.transfers.map((t) => (t.bank === '台新' && /^台新 Point/.test(t.program) ? { ...t, validUntil: '2026-10-31' } : t));
+  return s;
+};
 
 test('changes.json log: dated entries with an official source', () => {
   const c = read('changes.json');
@@ -236,7 +242,7 @@ test('recentChanges: promos started and ended, log entries, alliance notes and b
   assert.deepEqual(next.map((x) => `${x.date} ${x.kind} ${x.title}`), ['2026-10-20 end A 加贈', '2026-10-31 rate 台新 轉華航、長榮的比率保證期限', '2026-11-01 rule Next 規則', '2026-11-05 alliance OZ退出星空聯盟']);
   assert.equal(next[2].pct, 7);
   // Real data: the Asiana log entry and Taishin's rates running out show up.
-  const real = P9.recentChanges(dataSrc(), '2026-10-16');
+  const real = P9.recentChanges(octSrc(), '2026-10-16');
   assert.ok(real.past.some((x) => x.kind === 'alliance' && x.title.includes('韓亞')));
   assert.ok(real.next.some((x) => x.kind === 'rate' && x.title.startsWith('台新')));
 });
@@ -250,7 +256,7 @@ test('weekly digest: the first run of each week, Telegram and mail, nothing twic
   const sent = [];
   const mails = [];
   let t = Date.parse('2026-10-19T00:10:00Z'); // Monday 08:10 Taiwan time
-  const w = createWeekly({ kv, src: dataSrc, notify: async (h) => { sent.push(h); return true; }, sendEmail: async (m) => { mails.push(m); }, emailOf: async () => 'owner@example.test', siteUrl: 'https://example.test', now: () => t });
+  const w = createWeekly({ kv, src: octSrc, notify: async (h) => { sent.push(h); return true; }, sendEmail: async (m) => { mails.push(m); }, emailOf: async () => 'owner@example.test', siteUrl: 'https://example.test', now: () => t });
   const r = await w.run();
   assert.equal(r.telegram, true);
   assert.equal(r.mailed, true);
