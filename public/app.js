@@ -1658,10 +1658,14 @@ function resultParts(rows) {
   const allSame = picks.length > 1 && picks.every((r) => r.cabins[c].miles === lowMiles);
   // Identical prices: one card that says how many programs tie, the others behind a link.
   const folded = allSame && !state.showSame;
-  const dealHtml = (folded ? picks.slice(0, 1) : picks).map((r) => {
+  // Round 12: on wide screens the folded row shows two or three of the tied programs beside the 國泰 box, the rest
+  // behind the link (dealFoldCount); phones keep one card.
+  const shownN = folded ? Math.min(picks.length, dealFoldCount()) : picks.length;
+  const rest = picks.slice(shownN);
+  const dealHtml = picks.slice(0, shownN).map((r) => {
     const x = r.cabins[c];
     return `<button type="button" class="deal" data-id="${esc(r.id)}" data-title="${esc(titleOf(r))}">
-      ${(byCost ? r === picks[0] : !allSame && x.miles === lowMiles) ? '<span class="rank">★ 最低</span>' : folded ? `<span class="rank same">${picks.length} 個計畫同價</span>` : ''}
+      ${(byCost ? r === picks[0] : !allSame && x.miles === lowMiles) ? '<span class="rank">★ 最低</span>' : folded && r === picks[0] ? `<span class="rank same">${picks.length} 個計畫同價</span>` : ''}
       <div class="route">${typeof r11ProgLogo === 'function' ? r11ProgLogo(r.source) : ''}${esc(srcName(r.source))}</div>
       <div class="miles">${fmt(x.miles)} <small>哩起</small>${x.taxes ? `<small class="tax">＋ 稅 ${esc(taxText(x.taxes))}</small>` : ''}</div>
       ${typeof levelTagHtml === 'function' ? levelTagHtml(r, c) : ''}
@@ -1683,10 +1687,17 @@ function resultParts(rows) {
     </div>` : ''}`;
   parts.deals = `<h2 class="section-title">最划算的選擇 <small>${byCost ? '依台幣成本（哩數 × 每哩成本 ＋ 稅金）；' : allSame ? `各計畫最低都是 ${fmt(lowMiles)} 哩，差在稅金和日期；` : '各計畫最低的日期；'}點卡片看航班明細</small></h2>
     <div class="best${folded ? ' folded' : ''}">${dealHtml}</div>
-    ${folded ? `<p class="same-more">同價的還有：${picks.slice(1).map((r) => esc(srcName(r.source))).join('、')} <button type="button" class="linklike" id="show-same">看這 ${picks.length - 1} 張卡片</button></p>` : ''}
-    ${feeAny3p(data.fees, (folded ? picks.slice(0, 1) : picks).map((r) => r.source)) ? `<p class="hint fee-3p-note">${FEE_3P_NOTE}</p>` : ''}`;
+    ${folded && rest.length ? `<p class="same-more">同價的還有：${rest.map((r) => esc(srcName(r.source))).join('、')} <button type="button" class="linklike" id="show-same">看這 ${rest.length} 張卡片</button></p>` : ''}
+    ${feeAny3p(data.fees, picks.slice(0, shownN).map((r) => r.source)) ? `<p class="hint fee-3p-note">${FEE_3P_NOTE}</p>` : ''}`;
   parts.legend = matrixLegendHtml(rows, c, ph);
   return parts;
+}
+
+// How many tied 最划算 cards show before 「看這 N 張卡片」: three where three fit beside the 國泰 box (styles.css A2), two
+// on narrower desktops, one on phones.
+function dealFoldCount() {
+  if (typeof matchMedia !== 'function') return 1;
+  return matchMedia('(min-width: 1100px)').matches ? 3 : matchMedia('(min-width: 900px)').matches ? 2 : 1;
 }
 
 function renderSearch() {
