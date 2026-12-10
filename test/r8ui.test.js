@@ -57,8 +57,9 @@ test('P2: each lazy script is fetched where it is needed, after the scripts it b
 
 test('P3: a linked tab is the one shown from the first paint', () => {
   const html = read('index.html');
-  const m = html.match(/<\/main>\n(?:\s*<!--[^\n]*-->\n)?\s*<script>([^<]+)<\/script>/);
-  assert.ok(m, 'an inline script right after </main>');
+  // v1.41.2: a file (boot-tab.js) instead of an inline script, so the CSP can allow this site's scripts only.
+  assert.match(html, /<\/main>\n(?:\s*<!--[^\n]*-->\n)?\s*<script src="\/boot-tab\.js\?v=[\w.-]+"><\/script>/, 'boot-tab.js right after </main>');
+  const m = [null, fs.readFileSync(path.join(__dirname, '..', 'public', 'boot-tab.js'), 'utf8')];
   const ids = [...html.matchAll(/<section id="(tab-[\w-]+)" class="panel"/g)].map((x) => x[1]);
   const run = (hash) => {
     const panels = ids.map((id) => ({ id, hidden: id !== 'tab-search', classList: { contains: (c) => c === 'panel' } }));

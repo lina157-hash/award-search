@@ -1608,8 +1608,8 @@ function sendJson(res, status, body, cache, extra = {}) {
 
 // A fixed body with a validator: answers If-None-Match with 304, and HEAD with headers only.
 const etagOf = (buf) => `"${crypto.createHash('sha1').update(buf).digest('base64url').slice(0, 20)}"`;
-function sendBody(req, res, { body, type, etag, cache, modified }) {
-  const headers = { 'cache-control': cache, etag, ...(modified ? { 'last-modified': modified } : {}) };
+function sendBody(req, res, { body, type, etag, cache, modified, extra }) {
+  const headers = { 'cache-control': cache, etag, ...(modified ? { 'last-modified': modified } : {}), ...extra };
   const inm = String(req.headers['if-none-match'] || '');
   const strip = (t) => t.trim().replace(/^W\//, '');
   if (inm && inm.split(',').some((t) => t.trim() === '*' || strip(t) === strip(etag))) {
@@ -1656,6 +1656,14 @@ function staticPolicy(rel, q) {
   if (/\.(js|css)$/.test(rel)) return q.has('v') ? CACHE.immutable : 'public, max-age=0, must-revalidate';
   return 'public, max-age=3600';
 }
+// The site-wide headers vercel.json puts on every page (Content-Security-Policy, X-Robots-Tag…), so the local server
+// answers the same way and the tests see the same policy.
+const SITE_HEADERS = (() => {
+  try {
+    const all = require('./vercel.json').headers.find((h) => h.source === '/(.*)');
+    return Object.fromEntries((all?.headers || []).map((h) => [h.key.toLowerCase(), h.value]));
+  } catch { return {}; }
+})();
 function serveStatic(req, res, url) {
   const pathname = url.pathname;
   const rel = pathname === '/' ? '/index.html' : pathname;
@@ -1669,7 +1677,7 @@ function serveStatic(req, res, url) {
     }
     fs.readFile(file, (err2, buf) => {
       if (err2) return sendJson(res, 404, { error: 'not found' });
-      sendBody(req, res, { body: buf, type: MIME[path.extname(file)] || 'application/octet-stream', etag: `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`, cache: staticPolicy(rel, url.searchParams), modified: st.mtime.toUTCString() });
+      sendBody(req, res, { body: buf, type: MIME[path.extname(file)] || 'application/octet-stream', etag: `W/"${st.size.toString(36)}-${Math.floor(st.mtimeMs).toString(36)}"`, cache: staticPolicy(rel, url.searchParams), modified: st.mtime.toUTCString(), extra: SITE_HEADERS });
     });
   });
 }

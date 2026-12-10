@@ -324,8 +324,11 @@ test('P1/P4: versioned scripts and styles are cached for good, others briefly; s
   assert.equal(cache(plainRule), 'public, max-age=300, stale-while-revalidate=86400');
   const all = v.headers.find((h) => h.source === '/(.*)');
   assert.deepEqual(Object.fromEntries(all.headers.map((h) => [h.key, h.value])), {
-    'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin', 'Content-Security-Policy': "frame-ancestors 'self'",
+    'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin',
+    // v1.41.2: scripts from this site only (test/privacy-csp.test.js checks the directives), and no search engines.
+    'Content-Security-Policy': all.headers.find((h) => h.key === 'Content-Security-Policy').value, 'X-Robots-Tag': 'noindex, nofollow',
   });
+  assert.match(all.headers.find((h) => h.key === 'Content-Security-Policy').value, /frame-ancestors 'self'/);
   // That is safe only while every script and stylesheet the page links carries the release in ?v=, which
   // scripts/bump-version.js rewrites on every release.
   const html = pub('index.html');

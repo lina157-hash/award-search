@@ -64,7 +64,9 @@ test('F13: 外觀 cycles 跟隨系統 → 淺色 → 深色 and the head script 
   assert.equal(themeOf(null), 'auto');
   assert.deepEqual(['auto', 'light', 'dark'].map(themeLabel), ['跟隨系統', '淺色', '深色']);
 
-  const head = read('index.html').match(/<script>(try \{ var t = JSON\.parse\(localStorage\.getItem\('theme'\)\)[\s\S]*?)<\/script>/)[1];
+  // v1.41.2: boot-theme.js, linked first in <head> (a file, not inline, for the CSP).
+  assert.match(read('index.html'), /<head>[\s\S]*<script src="\/boot-theme\.js\?v=[\w.-]+"><\/script>[\s\S]*<link rel="stylesheet"/);
+  const head = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'public', 'boot-theme.js'), 'utf8');
   const run = (stored, throws = false) => {
     const el = { dataset: {} };
     const c = { document: { documentElement: el }, localStorage: { getItem: () => { if (throws) throw new Error('blocked'); return stored; } } };
