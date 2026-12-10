@@ -13,7 +13,7 @@ const kfmt = (n) => (n >= 10000 ? `${(n / 10000).toFixed(n % 10000 ? 1 : 0)}萬`
 const srcName = (s) => SOURCE_NAMES[s] || s;
 const dowOf = (iso) => DOW[new Date(iso + 'T00:00:00Z').getUTCDay()];
 const mmdd = (iso) => `${Number(iso.slice(5, 7))}/${Number(iso.slice(8, 10))}`;
-const hhmm = (iso) => (iso || '').slice(11, 16);
+const hhmm = (iso) => esc(String(iso || '').slice(11, 16));
 const data = {};
 
 // Chinese airline names (data/airline-names.json): by IATA code, and by the English names fare sources write.
@@ -1564,7 +1564,7 @@ $('#search-results').addEventListener('click', (e) => {
   const chip = t.closest('.chip[data-src]');
   if (chip) {
     state.hidden.has(chip.dataset.src) ? state.hidden.delete(chip.dataset.src) : state.hidden.add(chip.dataset.src);
-    refreshPrograms(`.chip[data-src="${chip.dataset.src}"]`);
+    refreshPrograms(`.chip[data-src="${CSS.escape(chip.dataset.src)}"]`);
     return;
   }
   const day = t.closest('.day.has');
@@ -1645,7 +1645,7 @@ function resultParts(rows) {
   // Phantom-space notes once per program (they used to sit on every cell as a tooltip touch screens can't open).
   const ph = phantomByProgram(rows, c);
   const hiddenAll = allSources.every((s) => state.hidden.has(s));
-  const chips = allSources.map((s) => `<button type="button" class="chip ${state.hidden.has(s) ? '' : 'on'}" data-src="${s}" aria-pressed="${!state.hidden.has(s)}">
+  const chips = allSources.map((s) => `<button type="button" class="chip ${state.hidden.has(s) ? '' : 'on'}" data-src="${esc(s)}" aria-pressed="${!state.hidden.has(s)}">
     ${esc(srcName(s))}${bestBySource[s] ? ` <b>${kfmt(bestBySource[s])}</b>` : ''}${typeof levelChipHtml === 'function' ? levelChipHtml(s) : ''}${ph.has(s) ? ' <span class="ph" title="可能有幻影機位">⚠</span>' : ''}</button>`).join('')
     + (allSources.length > 1 ? `${state.hidden.size ? '<button type="button" class="chip chip-all" data-chips="all">全部勾選</button>' : ''}${hiddenAll ? '' : '<button type="button" class="chip chip-all" data-chips="none">全部取消</button>'}` : '');
   const parts = { allSources, chips, hiddenAll, am: '', deals: '', legend: '' };
