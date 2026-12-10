@@ -473,7 +473,8 @@ function openAuth(view, opt = {}) {
       <label>再輸入一次密碼<input type="password" name="password2" autocomplete="new-password" minlength="8" required></label>
       <p class="acct-err" role="alert" hidden></p>
       <button type="submit" class="primary full">建立帳號</button>
-      <p class="hint">${acct.emailEnabled ? '我們會寄一封確認信到這個 Email，點信裡的連結就完成註冊。' : '網站沒有設定寄信服務，帳號建立後就能直接登入。'}</p>${why()}</form>`,
+      <p class="hint">${acct.emailEnabled ? '我們會寄一封確認信到這個 Email，點信裡的連結就完成註冊。' : '網站沒有設定寄信服務，帳號建立後就能直接登入。'}</p>
+      <p class="hint">建立帳號前，請先看<a href="/privacy.html" target="_blank" rel="noopener">隱私說明</a>（收集哪些資料、做什麼用、怎麼刪除）。</p>${why()}</form>`,
     sent: () => `<form class="pass-in"><p class="ok-big" aria-hidden="true">📮</p><h2 id="acct-title" class="center">確認信已寄出</h2>
       <p class="hint center">請到 <b>${esc(email)}</b> 收信，點信裡的連結完成註冊（24 小時內有效）。沒看到的話，請找找垃圾郵件。</p>
       <p class="acct-err" role="alert" hidden></p>

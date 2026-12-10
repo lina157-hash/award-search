@@ -49,10 +49,17 @@ test('every page asks search engines not to list it, and robots.txt keeps crawle
 });
 
 test('the local server sends the same site headers as Vercel', async () => {
-  for (const p of ['/', '/gf.html', '/app.js']) {
+  for (const p of ['/', '/gf.html', '/privacy.html', '/app.js']) {
     const res = await fetch(`${base}${p}`);
     assert.equal(res.status, 200, p);
     assert.equal(res.headers.get('content-security-policy'), csp, p);
     assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow', p);
   }
+});
+
+test('隱私說明 is linked from the footer and the signup form, and covers the 個資法 points', () => {
+  assert.match(fs.readFileSync(path.join(pub, 'index.html'), 'utf8'), /<footer[\s\S]*href="\/privacy\.html"[\s\S]*<\/footer>/);
+  assert.match(fs.readFileSync(path.join(pub, 'account.js'), 'utf8'), /signup: \(\) =>[\s\S]{0,1200}href="\/privacy\.html"/);
+  const page = fs.readFileSync(path.join(pub, 'privacy.html'), 'utf8');
+  for (const words of ['為了什麼', '收集哪些資料', '保存多久', '經過哪些服務', '刪除帳號', '取消訂閱', '個人資料保護法']) assert.ok(page.includes(words), words);
 });
