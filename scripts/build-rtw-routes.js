@@ -42,7 +42,7 @@ const OPERATORS = {
   AIC: 'AI',
   ANZ: 'NZ', RLK: 'NZ', NZM: 'NZ', // Air Nelson, Mount Cook (wholly owned)
   ANA: 'NH', AKX: 'NH', // ANA Wings
-  AAR: 'OZ', AUA: 'OS', AVA: 'AV', BEL: 'SN', CMP: 'CM', CTN: 'OU', MSR: 'MS', ETH: 'ET', EVA: 'BR', ITY: 'AZ', LOT: 'LO',
+  AUA: 'OS', AVA: 'AV', BEL: 'SN', CMP: 'CM', CTN: 'OU', MSR: 'MS', ETH: 'ET', EVA: 'BR', ITY: 'AZ', LOT: 'LO',
   DLH: 'LH', DLA: 'LH', LHX: 'LH', // Air Dolomiti, Lufthansa City Airlines
   CSZ: 'ZH', SIA: 'SQ', SAA: 'SA', SWR: 'LX', TAP: 'TP', THA: 'TG', THY: 'TK', UAL: 'UA',
   // SkyTeam

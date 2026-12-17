@@ -13,6 +13,15 @@
   ],
   "log": [
     {
+      "date": "2026-12-16",
+      "kind": "alliance",
+      "program": null,
+      "title": "韓亞航空退出星空聯盟",
+      "advice": "2026-12-16 韓國時間 23:59 退出，隔日併入大韓航空；12-17 起不能再用星盟哩程換韓亞的票或升等",
+      "confidence": "official",
+      "source": { "label": "加航轉載星空聯盟新聞稿（2026-06）", "url": "https://www.aircanada.com/media/asiana-airlines-to-exit-star-alliance/" }
+    },
+    {
       "date": "2026-10-16",
       "kind": "alliance",
       "program": null,

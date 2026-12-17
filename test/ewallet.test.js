@@ -247,7 +247,8 @@ test('countdowns: validUntil on a bank or its rates, promos ending soon, leaving
   assert.match(untilTag({ validUntil: '2026-10-01' }), /期限已過/);
   const list = upcomingChanges('2026-10-14');
   assert.ok(list.every((x, i) => i === 0 || list[i - 1].date <= x.date), 'sorted');
-  assert.ok(list.some((x) => x.kind === 'alliance' && x.date === '2026-12-16' && /韓亞航空退出星空聯盟/.test(x.title)));
+  // 韓亞 left the Star Alliance on 2026-12-16 (status left): no countdown once a member has gone.
+  assert.ok(!list.some((x) => x.kind === 'alliance' && /韓亞/.test(x.title)));
   assert.ok(list.some((x) => x.kind === 'change' && x.date === '2027-06-01'));
   assert.ok(list.filter((x) => x.kind === 'promo').every((x) => x.days <= 14));
   assert.ok(!list.some((x) => x.days < 0));
